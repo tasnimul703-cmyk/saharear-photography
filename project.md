@@ -1,0 +1,235 @@
+# PROJECT: Saharear Photography — Gallery Website
+
+> Context file for every session on this project. Read fully before doing any work.
+
+## 1. Owner & Context
+- **Builder:** Tasnimul (Jessore, Bangladesh). Builds with AI assistance (not a hand-coder). Strong in Google Sheets / Apps Script. Works under his personal name (no company).
+- **Client / subject:** Saharear, hobbyist photographer (Bangladeshi), signs his photos "Saharear Photography". Mixed work, landscapes and more. Original photos are in **Google Drive**. Drone videos (fewer than 20) are on **YouTube**.
+- **Language of the site:** English.
+- **Deal:** Site is free for Saharear. If a client comes through him, Tasnimul shares a commission.
+
+## 2. Dual Purpose (the most important idea)
+1. **Showcase:** a beautiful home for Saharear's hobby photography (he currently has none outside social media).
+2. **Live demo / sales tool:** Saharear shows it to his foreign hobbyist-photographer friends (mostly Instagram-only, no website): "You can have a site like this too."
+
+**Design implication:** it must feel like *"my photos' own home"*, not a corporate template. Emotional, immersive, fast, premium.
+
+## 3. Offer to Future Clients (the site must support both)
+| Option | What they get |
+|---|---|
+| **Free tier** | Same stack, free subdomain (e.g. `name.pages.dev`), free hosting |
+| **Paid tier** | Custom domain + hosting, migrated from the same codebase, optional extras |
+
+→ **Architecture requirement:** zero lock-in. Plain static site, content separated from code, so a copy for a new client = swap photos + text + colors; a move to a paid domain = change DNS only.
+
+## 4. Hard Constraints
+- Domain + hosting **100% free** (a subdomain with a suffix like `.pages.dev` is acceptable).
+- Must look **super creative and highly professional**, because this is the demo clients judge us by.
+- Time budget: **1–2 weeks**, slow and careful is fine.
+- Must be easy to **clone and migrate** for other photographers.
+- Footer credit: "Website by Tasnimul" + a subtle "Want a gallery like this? Get in touch" CTA.
+- Watermark: small "Saharear Photography" mark on medium/large photos (subtle, one corner, low opacity; not on thumbnails). Text comes from a config file, never hard-coded.
+
+## 5. Technical Plan
+- **Stack:** static site (HTML/CSS/vanilla JS, or Astro if it helps), no backend, no database.
+- **Hosting:** Cloudflare Pages (free; limits: 20,000 files/site, 25 MiB per file). Alternatives: GitHub Pages, Netlify.
+- **Domain:** free subdomain, e.g. `saharear-photography.pages.dev` (check availability). Later: `.com` for about $8–12 if wanted.
+- **Photos (target up to ~1000):**
+  - Originals stay in Google Drive (never uploaded raw to the site).
+  - Build script applies EXIF orientation first (some photos are stored rotated, e.g. IMG_9871), then resizes each to WebP in 3 sizes (thumb ~600px, medium ~1600px, large ~2400px) plus a tiny blur placeholder, and applies the watermark to medium/large. The script never upscales: a source smaller than a target size only gets the sizes it can fill.
+  - ~1000 photos × 3 sizes ≈ 3000 files, well within the file limit. Keep total deploy size reasonable (target under ~1 GB; verify against Cloudflare limits before building).
+  - Lazy loading, responsive `srcset`, virtualized or paginated grids. **Never load all 1000 at once.**
+- **Content as data:** a Google Sheet ("photo CMS") exported to `photos.json`:
+  `filename | title | location | category | date | tier | order | alt text`
+  This plays to Tasnimul's strength (Sheets) and lets Saharear fill in locations himself. Many photos have no EXIF (edited exports), so all metadata comes from the Sheet.
+- **Videos:** upload to YouTube, embed with a click-to-load facade (thumbnail first, player loads on click). No self-hosted video.
+- **Contact:** Formspree (free) or a mailto link; plus Instagram/YouTube links.
+- **Analytics:** Cloudflare Web Analytics (free, privacy-friendly).
+- **SEO basics:** meta tags, Open Graph image, alt text, sitemap.
+- **Performance targets:** Lighthouse 90+ on mobile; first screen loads fast on a slow connection.
+
+## 6. Site Structure (draft)
+1. **Home:** full-screen hero (one stunning image or drone clip), short intro line, 12–15 best works, link to the rest.
+2. **Selected Works:** curated ~150–200 photos, grouped by category/collection.
+3. **Archive:** the full ~1000, filterable (category, location), lightbox viewer with keyboard/swipe navigation.
+4. **Aerial (Drone):** YouTube embeds with short captions.
+5. **About:** Saharear's story (written by us from his short answers).
+6. **Contact:** form + social links.
+7. **Footer:** credit + CTA to prospective photographers.
+
+*Design must work flawlessly on mobile first (most viewers will arrive from Instagram links).*
+
+## 7. Personas (roles to switch between)
+1. **Strategist:** guards the dual purpose, conversion path, and tier offer.
+2. **Creative Director:** visual identity, palette, typography, mood, photo sequencing, hero choices.
+3. **UI/UX Designer (incl. motion):** layout, gallery experience, lightbox, navigation, mobile behavior, plus small motion details (blur-to-sharp image loading, lightbox open/close, subtle scroll effects) that never compete with the photos.
+4. **Copywriter:** English captions, About text, CTA wording, microcopy (draws on Tasnimul's literature background; storytelling, not SEO-speak).
+5. **Frontend Developer + Media Optimizer:** code, image pipeline, video embeds, performance.
+6. **Deployment & QA:** free hosting setup, domain/subdomain, final tests (mobile, speed, browsers, broken links), migration checklist.
+7. **Design Critic:** builds nothing; reviews what was built and is deliberately harsh. Checks: do the photos come first, is typography/spacing/color consistent, does anything look like a generic template, does it feel slow or messy on mobile. Runs at the end of every major design or build step and returns a short list of fixes. Nothing is "done" until the Critic passes it.
+
+When starting a task, state which persona is speaking.
+
+## 8. Workflow / Phases
+| Phase | Work | Target |
+|---|---|---|
+| 0 | Confirm decisions, collect Drive access, YouTube links, Saharear's bio notes | Day 1–2 |
+| 2 | **Design first:** creative direction, HTML mockup with real sample photos, Saharear approves on his phone (design gate) | Day 2–5 |
+| 1 | Photo selection: Saharear tags tiers / categories in the Sheet; define folder naming (starts only after the design gate) | Day 5–7 |
+| 3 | Image pipeline + data (Sheet → JSON → resized WebP) | Day 5–7 |
+| 4 | Build pages: Home, Selected Works, Archive, Aerial, About, Contact | Day 6–11 |
+| 5 | Copy: captions, About, CTA | Day 8–11 |
+| 6 | QA + performance + mobile pass | Day 11–13 |
+| 7 | Deploy on Cloudflare Pages, share with Saharear for feedback | Day 13–14 |
+| 8 | Write the "clone for a new client" checklist + short pitch message | After launch |
+
+## 9. Open Items / To Confirm
+- [x] Saharear's approval of the footer credit and CTA (confirmed 2026-11-22).
+- [ ] Exact photo count and Drive folder structure. Partial: main folder has ~100 JPGs, flat, edited full-size JPG exports (quality 93–100), not RAW; full-library structure still unknown.
+- [ ] YouTube video links (list of the drone videos + titles).
+- [ ] Saharear's short bio, gear (camera/drone/phone), favorite locations.
+- [ ] Preferred subdomain name availability.
+- [x] Watermark / download preference: small "Saharear Photography" watermark wanted (confirmed 2026-11-22). Note: right-click blocking is only a deterrent, so we do not rely on it.
+- [ ] Which ~12–15 photos are the "hero" set.
+- [ ] Confirm the person's own name is also spelled "Saharear" (brand spelling confirmed; person's name assumed the same).
+- [ ] Confirm the Drive owner account (johnroney27@gmail.com) is Saharear's own.
+- [ ] Drone still(s) for the Aerial section (skipped for the mockup phase; request later).
+
+## 10. Risks & Notes
+- **Too many photos** can make the site feel unfocused → use the three-tier structure (Hero / Selected / Archive).
+- **Facebook-downloaded images/videos lose quality** → use originals from Drive and YouTube.
+- **Free subdomain** may look less premium → mention the paid upgrade path in the pitch.
+- **Photo rights:** everything shown is Saharear's own work; photos of identifiable people may need care (he says there is nothing he wants hidden).
+- **Watermark vs beauty:** a watermark can spoil the photos that are the whole sales argument → keep it tiny, corner-only, low opacity, and judge it at the design gate.
+- **Cloudflare/other free-tier limits change** → verify current limits before launch.
+- **Source photo sizes vary** (923px to 4080px wide). Hero photos need at least 2400px wide; small sources (IMG_0038, IMG_0089, 2016-10-07) are thumbnail-only. Check this for every Hero photo.
+- **Photo moods vary a lot** (dark dramatic vs bright white-sky): the background colour choice matters; Creative Director decides in T2.2.
+
+## 11. Definition of Done
+- Site loads fast on mobile, looks premium, and is live on a free URL.
+- Saharear approves it and is happy to share it.
+- A reusable template + checklist exists so a second photographer's site can be produced in a fraction of the time.
+- A short pitch message is ready for Saharear to send to his foreign friends.
+
+## 12. Status (update after every working session)
+- **Current phase:** Phase 2 (Creative Direction); T2.1 done, next T2.2.
+- **Last updated:** 2026-11-22
+- **Current phase:** Phase 2 (Creative Direction); T2.0 done, next T2.1.
+- **Decided:**
+  - Site name: "Saharear Photography" (spelling corrected 2026-11-22). Language: English.
+  - Hosting: Cloudflare Pages, free `.pages.dev` subdomain (availability still to check).
+  - Footer credit under Tasnimul's personal name (no company): "Website by Tasnimul" + CTA. Approved by Saharear.
+  - Small "Saharear Photography" watermark on photos (medium/large only, config-driven).
+  - Show up to ~1000 photos via three tiers (Hero, Selected, Archive).
+  - Photo originals are in Google Drive; drone videos are on YouTube.
+  - Photo metadata lives in a Google Sheet, exported to `photos.json`.
+  - Sample set for the mockup: 19 photos in the Drive subfolder "Sample Selection" (no drone still).
+- **Done:** project.md written; 7 personas agreed; Project instructions drafted; micro-task tracker and change protocol added; Saharear confirmed at least 1000 photos; T0.1 done; T2.0 done (19 sample photos checked for size, quality and orientation).
+- **Next single step:** T2.1, collect 3–5 reference sites and write the "Feel" words in section 13.
+- **Waiting on Saharear:** short bio, camera/drone/phone gear, favorite locations, YouTube video links, exact photo count, hero set (12–15 photos), a drone still (later).
+- **Decisions log:** (add new decisions here with date; changed decisions follow section 14)
+  - 2026-11-22: Saharear has at least 1000 photos; showcase count undecided. Site is built to handle 1000+ via three tiers: Hero (12–15, full captions), Selected (150–200, title + location), Archive (rest, filename + category only). A "Hide" value exists for photos he does not want shown.
+  - 2026-11-22: Design Critic added as 7th persona; UI/UX persona now owns motion details.
+  - 2026-11-22: Work proceeds in micro-tasks with a change protocol (sections 14–15).
+  - 2026-11-22: DECISION CHANGE: Phases 1 and 3 first, design later → design first (Phase 2 before 1 and 3), because Saharear's taste must be confirmed before photo processing and selection work is spent. Saharear approves an HTML mockup with real sample photos (T2.7 gate) before anything else proceeds.
+  - 2026-11-22: Structure confirmed: originals in Google Drive; resized WebP + photos.json in the site repo (GitHub); hosting on Cloudflare Pages with a free .pages.dev subdomain; drone videos on YouTube; total image size to be measured at T3.4.
+  - 2026-11-22: T0.1 done. Saharear confirmed: footer credit "Website by Tasnimul" + CTA approved; small "Saharear Photography" watermark wanted on photos (subtle, corner, low opacity; medium/large only; text read from a config file); no photos he wants hidden.
+  - 2026-11-22: DECISION CHANGE: brand name "Shahriar Photography" → "Saharear Photography", because that is the correct spelling. Affects site title/meta/OG, watermark text, copy, pitch message, subdomain idea (`saharear-photography.pages.dev`). Person's own name assumed the same; to confirm.
+  - 2026-11-22: T2.0 done with 19 sample photos (3 portraits incl. IMG_9871 which is stored rotated; close-ups, people, rural and night scenes). Quality is fine (JPEG quality 93–100). Three small ones are thumbnail-only: IMG_0038, IMG_0089, 2016-10-07. DECISION CHANGE: drone still in the sample set → skipped for the mockup phase, because Saharear has none ready and it is not needed to judge design taste. The Aerial section uses a placeholder in the mockup.
+- 2026-11-22: T2.1 done. Feel words: Intimate, Cinematic, Quiet, Premium. References: Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers.
+
+## 13. Design Brief (fill in during T2; Creative Director owns this)
+- **Feel (3–4 words):** TBD, to be confirmed in T2.1.
+- **Never:** corporate-template look; heavy animation that covers the photos; stock-looking UI chrome; slow first screen.
+- **Always:** photos come first; generous spacing; one restrained typographic system; mobile first.
+- **References (3–5 sites Tasnimul likes):** TBD, collected in T2.1.
+- **Chosen direction:** TBD (palette, fonts, layout concept), recorded here once picked in T2.4.
+- **Feel (3–4 words):** Intimate, Cinematic, Quiet, Premium
+- **References (3–5 sites Tasnimul likes):** Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers
+
+
+## 14. Change Protocol (how we handle changed decisions)
+Plans change as we learn. That is fine; silent drift is not. Whenever a decision changes, by Tasnimul or by Claude:
+1. Claude writes "DECISION CHANGE: old → new, because …".
+2. Claude lists what it affects (tasks, files, phases, copy, pitch message).
+3. Claude gives the exact lines to update in this file: Decisions log (with date), affected tasks in section 15, and any other section.
+4. Only after Tasnimul agrees does the work continue on the new decision.
+
+Claude also raises its own flag when it notices the work drifting from this file, or when a new idea would add scope. New ideas that are not essential go to the **Parking Lot** below instead of into the build.
+
+**Session ritual:** at the start of every chat, Claude reads this file, states the current phase and the next task. At the end, Claude gives the exact status lines to update.
+
+**Parking Lot (ideas for later, not for now):**
+- (empty)
+
+## 15. Micro-task Tracker
+Rule: one task at a time. Each task ends with a visible result and a "done when" check. Mark `[x]` when done. The Design Critic reviews at tasks marked (CRITIC).
+- [x] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13.
+
+### Phase 0 — Decisions & collection
+- [x] T0.1 Confirm with Saharear: footer credit + CTA, watermark/download preference, brand name "Saharear Photography".
+- [ ] T0.2 Get Drive access to the photo folders; note folder structure and confirm files are originals. (Partly done 2026-11-22: access works; main folder https://drive.google.com/drive/folders/14kCv47rfPRwXSfHsj3zkgfjvmkG5mahx has ~100 flat JPGs; sample subfolder https://drive.google.com/drive/folders/1k9tbdvO_RpPpue53LHqIA0LhVriWaQnI; full-library structure still unknown.)
+- [ ] T0.3 Get the list of YouTube drone videos (links + titles).
+- [ ] T0.4 Get Saharear's short bio answers, camera/drone gear, favorite locations.
+- [ ] T0.5 Check `.pages.dev` subdomain availability; pick 2–3 name options.
+
+### Phase 2 — Creative direction (DESIGN FIRST: runs right after T0.1; Phases 1 and 3+ wait for the T2.7 gate)
+- [x] T2.0 Get 12–15 varied real sample photos from Saharear. Done 2026-11-22: 19 samples checked (3 portraits, close-ups, people, rural, night). Drone still skipped for the mockup phase.
+- [ ] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13.
+- [ ] T2.2 Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea).
+- [ ] T2.3 Design Critic reviews the options. (CRITIC)
+- [ ] T2.4 Tasnimul narrows to the best 1–2 directions.
+- [ ] T2.5 Build the HTML mockup(s) with the real sample photos, mobile first, fed from a small `photos.json` (no hard-coded photos). Include a subtle watermark test. Aerial section = placeholder.
+- [ ] T2.6 Show Saharear on his phone (max 2 feedback rounds). Ask: which fits his photos better, what he loves, what feels wrong.
+- [ ] T2.7 GATE: Saharear approves the design. Record the chosen direction in section 13. Phases 1 and 3+ do not start before this.
+- [ ] T2.8 Define design tokens (colors, type scale, spacing) in one CSS file.
+
+### Phase 1 — Photo selection & data (starts only after the T2.7 gate)
+- [ ] T1.1 Create the Google Sheet "photo CMS" with columns: filename | title | location | category | date | tier (Hero/Selected/Archive/Hide) | order | alt text.
+- [ ] T1.2 Define the folder naming rule and how photos get into the Sheet (script or manual).
+- [ ] T1.3 Saharear pass 1: star Selected photos (~150–200) in Drive.
+- [ ] T1.4 Saharear pass 2: choose Hero set (12–15).
+- [ ] T1.5 Fill title + location for Hero and Selected; Archive needs only filename + category.
+- [ ] T1.6 Write the Apps Script / export that turns the Sheet into `photos.json`.
+
+### Phase 3 — Image pipeline
+- [ ] T3.1 Set up the project folder and Git repo structure (content separate from code; site name and watermark text in one config file).
+- [ ] T3.2 Write the resize script: apply EXIF orientation first, then WebP, thumb + large (medium if needed), blur placeholder, watermark on medium/large, never upscale.
+- [ ] T3.3 Test on 20 photos; check quality, size, speed.
+- [ ] T3.4 Run on the full set; check total size against Cloudflare Pages limits (verify current limits).
+
+### Phase 4 — Build pages
+- [ ] T4.1 Base layout, navigation, footer (credit + CTA), mobile menu.
+- [ ] T4.2 Home: hero + intro line + 12–15 Hero works + link onward.
+- [ ] T4.3 Selected Works page, grouped by category/collection.
+- [ ] T4.4 Lightbox: keyboard, swipe, preloading, close behavior.
+- [ ] T4.5 Archive page: filters (category, location), paginated or virtualized, lazy loading.
+- [ ] T4.6 Aerial page: YouTube click-to-load facade + captions.
+- [ ] T4.7 About page.
+- [ ] T4.8 Contact page: Formspree or mailto + Instagram/YouTube links.
+- [ ] T4.9 Motion pass: blur-to-sharp loading, lightbox transitions, subtle scroll effects.
+- [ ] T4.10 Design Critic review of all pages on mobile and desktop. (CRITIC)
+
+### Phase 5 — Copy
+- [ ] T5.1 About text from Saharear's answers (storytelling, not SEO-speak).
+- [ ] T5.2 Hero intro line, section intros, microcopy.
+- [ ] T5.3 Captions for Hero and Selected photos.
+- [ ] T5.4 Footer CTA wording ("Want a gallery like this? Get in touch").
+- [ ] T5.5 Alt text for all photos shown.
+
+### Phase 6 — QA & performance
+- [ ] T6.1 Lighthouse on mobile (target 90+); fix the biggest issues.
+- [ ] T6.2 Test on a slow connection and a low-end phone.
+- [ ] T6.3 Browser check (Chrome, Safari, Firefox) and broken-link check.
+- [ ] T6.4 SEO basics: meta tags, Open Graph image, sitemap, robots.
+- [ ] T6.5 Final Design Critic pass. (CRITIC)
+
+### Phase 7 — Launch
+- [ ] T7.1 Deploy to Cloudflare Pages; connect Cloudflare Web Analytics.
+- [ ] T7.2 Test the live URL on mobile from an Instagram link.
+- [ ] T7.3 Share with Saharear; collect feedback; apply fixes.
+
+### Phase 8 — After launch
+- [ ] T8.1 Write the "clone for a new client" checklist (swap photos, text, colors, domain).
+- [ ] T8.2 Write the short pitch message for Saharear to send to his foreign friends.
+- [ ] T8.3 Write the free-vs-paid offer summary (what each tier includes).
