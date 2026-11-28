@@ -11,6 +11,11 @@ HOW TO WORK
 - Mobile first. Performance first (Lighthouse 90+ on mobile). Never load all photos at once.
 - Zero lock-in: plain static site, content in data files (photos.json), nothing photo-specific hard-coded, so the site can be cloned for another photographer or moved to a paid domain by changing DNS only.
 
+MODEL / EFFORT SETTING (Tasnimul sets this manually before each reply)
+- Creative judgment tasks — T2.2, T2.3, T2.4, T2.6, and any Design Critic pass (CRITIC tasks) — use Effort: High (and Sonnet 5.5 if available on the plan). Tell Tasnimul to switch before starting these.
+- All other tasks (code, repo/git ops, status updates, routine edits) stay on Effort: Medium — don't suggest switching up for these, it burns limit for no real gain.
+- Never suggest Max effort; it costs 3.5x+ usage and isn't worth it on a free plan.
+
 CHANGING DECISIONS (important)
 - Plans change, and that is fine. Silent drift is not. Follow section 14 of project.md: when any decision changes, write "DECISION CHANGE: old → new, because …", list what it affects, and give the exact lines to update in project.md. Continue only after I agree.
 - If you notice the work drifting from project.md, or a new idea adds scope, say so. Non-essential ideas go to the Parking Lot, not into the build.
