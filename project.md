@@ -113,8 +113,7 @@ When starting a task, state which persona is speaking.
 
 ## 12. Status (update after every working session)
 - **Current phase:** Phase 2 (Creative Direction); T2.1 done, next T2.2.
-- **Last updated:** 2026-11-22
-- **Current phase:** Phase 2 (Creative Direction); T2.0 done, next T2.1.
+- **Last updated:** 2026-11-28
 - **Decided:**
   - Site name: "Saharear Photography" (spelling corrected 2026-11-22). Language: English.
   - Hosting: Cloudflare Pages, free `.pages.dev` subdomain (availability still to check).
@@ -124,8 +123,8 @@ When starting a task, state which persona is speaking.
   - Photo originals are in Google Drive; drone videos are on YouTube.
   - Photo metadata lives in a Google Sheet, exported to `photos.json`.
   - Sample set for the mockup: 19 photos in the Drive subfolder "Sample Selection" (no drone still).
-- **Done:** project.md written; 7 personas agreed; Project instructions drafted; micro-task tracker and change protocol added; Saharear confirmed at least 1000 photos; T0.1 done; T2.0 done (19 sample photos checked for size, quality and orientation).
-- **Next single step:** T2.1, collect 3–5 reference sites and write the "Feel" words in section 13.
+- **Done:** project.md written; 7 personas agreed; Project instructions drafted; micro-task tracker and change protocol added; Saharear confirmed at least 1000 photos; T0.1 done; T2.0 done (19 sample photos checked for size, quality and orientation); T2.1 done (Feel words + references in section 13).
+- **Next single step:** T2.2, Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea), then T2.3 Design Critic review.
 - **Waiting on Saharear:** short bio, camera/drone/phone gear, favorite locations, YouTube video links, exact photo count, hero set (12–15 photos), a drone still (later).
 - **Decisions log:** (add new decisions here with date; changed decisions follow section 14)
   - 2026-11-22: Saharear has at least 1000 photos; showcase count undecided. Site is built to handle 1000+ via three tiers: Hero (12–15, full captions), Selected (150–200, title + location), Archive (rest, filename + category only). A "Hide" value exists for photos he does not want shown.
@@ -136,16 +135,14 @@ When starting a task, state which persona is speaking.
   - 2026-11-22: T0.1 done. Saharear confirmed: footer credit "Website by Tasnimul" + CTA approved; small "Saharear Photography" watermark wanted on photos (subtle, corner, low opacity; medium/large only; text read from a config file); no photos he wants hidden.
   - 2026-11-22: DECISION CHANGE: brand name "Shahriar Photography" → "Saharear Photography", because that is the correct spelling. Affects site title/meta/OG, watermark text, copy, pitch message, subdomain idea (`saharear-photography.pages.dev`). Person's own name assumed the same; to confirm.
   - 2026-11-22: T2.0 done with 19 sample photos (3 portraits incl. IMG_9871 which is stored rotated; close-ups, people, rural and night scenes). Quality is fine (JPEG quality 93–100). Three small ones are thumbnail-only: IMG_0038, IMG_0089, 2016-10-07. DECISION CHANGE: drone still in the sample set → skipped for the mockup phase, because Saharear has none ready and it is not needed to judge design taste. The Aerial section uses a placeholder in the mockup.
-- 2026-11-22: T2.1 done. Feel words: Intimate, Cinematic, Quiet, Premium. References: Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers.
+  - 2026-11-22: T2.1 done. Feel words: Intimate, Cinematic, Quiet, Premium. References: Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers.
 
 ## 13. Design Brief (fill in during T2; Creative Director owns this)
-- **Feel (3–4 words):** TBD, to be confirmed in T2.1.
+- **Feel (3–4 words):** Intimate, Cinematic, Quiet, Premium
 - **Never:** corporate-template look; heavy animation that covers the photos; stock-looking UI chrome; slow first screen.
 - **Always:** photos come first; generous spacing; one restrained typographic system; mobile first.
-- **References (3–5 sites Tasnimul likes):** TBD, collected in T2.1.
-- **Chosen direction:** TBD (palette, fonts, layout concept), recorded here once picked in T2.4.
-- **Feel (3–4 words):** Intimate, Cinematic, Quiet, Premium
 - **References (3–5 sites Tasnimul likes):** Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers
+- **Chosen direction:** TBD (palette, fonts, layout concept), recorded here once picked in T2.4.
 
 
 ## 14. Change Protocol (how we handle changed decisions)
@@ -164,7 +161,6 @@ Claude also raises its own flag when it notices the work drifting from this file
 
 ## 15. Micro-task Tracker
 Rule: one task at a time. Each task ends with a visible result and a "done when" check. Mark `[x]` when done. The Design Critic reviews at tasks marked (CRITIC).
-- [x] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13.
 
 ### Phase 0 — Decisions & collection
 - [x] T0.1 Confirm with Saharear: footer credit + CTA, watermark/download preference, brand name "Saharear Photography".
@@ -175,7 +171,7 @@ Rule: one task at a time. Each task ends with a visible result and a "done when"
 
 ### Phase 2 — Creative direction (DESIGN FIRST: runs right after T0.1; Phases 1 and 3+ wait for the T2.7 gate)
 - [x] T2.0 Get 12–15 varied real sample photos from Saharear. Done 2026-11-22: 19 samples checked (3 portraits, close-ups, people, rural, night). Drone still skipped for the mockup phase.
-- [ ] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13.
+- [x] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13. Done 2026-11-22.
 - [ ] T2.2 Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea).
 - [ ] T2.3 Design Critic reviews the options. (CRITIC)
 - [ ] T2.4 Tasnimul narrows to the best 1–2 directions.
