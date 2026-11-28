@@ -112,7 +112,7 @@ When starting a task, state which persona is speaking.
 - A short pitch message is ready for Saharear to send to his foreign friends.
 
 ## 12. Status (update after every working session)
-- **Current phase:** Phase 2 (Creative Direction); T2.1 done, next T2.2.
+- **Current phase:** Phase 2 (Creative Direction); T2.2–T2.4 done (Direction B "Soft Gallery" chosen), T2.5 stage 1 in progress.
 - **Last updated:** 2026-11-28
 - **Decided:**
   - Site name: "Saharear Photography" (spelling corrected 2026-11-22). Language: English.
@@ -123,8 +123,8 @@ When starting a task, state which persona is speaking.
   - Photo originals are in Google Drive; drone videos are on YouTube.
   - Photo metadata lives in a Google Sheet, exported to `photos.json`.
   - Sample set for the mockup: 19 photos in the Drive subfolder "Sample Selection" (no drone still).
-- **Done:** project.md written; 7 personas agreed; Project instructions drafted; micro-task tracker and change protocol added; Saharear confirmed at least 1000 photos; T0.1 done; T2.0 done (19 sample photos checked for size, quality and orientation); T2.1 done (Feel words + references in section 13).
-- **Next single step:** T2.2, Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea), then T2.3 Design Critic review.
+- **Done:** project.md written; 7 personas agreed; Project instructions drafted; micro-task tracker and change protocol added; Saharear confirmed at least 1000 photos; T0.1 done; T2.0 done (19 sample photos checked for size, quality and orientation); T2.1 done (Feel words + references in section 13); T2.2–T2.4 done (Direction B "Soft Gallery" chosen; Design Critic passed warm-paper, dusk-variant, single-accent conditions — see decisions log); T2.5 stage 1: `site/` scaffold built (index.html, css/tokens.css, css/style.css, js/main.js, data/photos.json) with placeholder photo frames, blur-up motion, hero + featured-pair layout, mood-driven light/dusk sections.
+- **Next single step:** T2.5 continued — wire in the 19 real sample photos (replace placeholder frames) and add a watermark test, per the task's "done when".
 - **Waiting on Saharear:** short bio, camera/drone/phone gear, favorite locations, YouTube video links, exact photo count, hero set (12–15 photos), a drone still (later).
 - **Decisions log:** (add new decisions here with date; changed decisions follow section 14)
   - 2026-11-22: Saharear has at least 1000 photos; showcase count undecided. Site is built to handle 1000+ via three tiers: Hero (12–15, full captions), Selected (150–200, title + location), Archive (rest, filename + category only). A "Hide" value exists for photos he does not want shown.
@@ -136,13 +136,14 @@ When starting a task, state which persona is speaking.
   - 2026-11-22: DECISION CHANGE: brand name "Shahriar Photography" → "Saharear Photography", because that is the correct spelling. Affects site title/meta/OG, watermark text, copy, pitch message, subdomain idea (`saharear-photography.pages.dev`). Person's own name assumed the same; to confirm.
   - 2026-11-22: T2.0 done with 19 sample photos (3 portraits incl. IMG_9871 which is stored rotated; close-ups, people, rural and night scenes). Quality is fine (JPEG quality 93–100). Three small ones are thumbnail-only: IMG_0038, IMG_0089, 2016-10-07. DECISION CHANGE: drone still in the sample set → skipped for the mockup phase, because Saharear has none ready and it is not needed to judge design taste. The Aerial section uses a placeholder in the mockup.
   - 2026-11-22: T2.1 done. Feel words: Intimate, Cinematic, Quiet, Premium. References: Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers.
+  - 2026-11-28: T2.2–T2.4 done. Direction chosen: **"Soft Gallery"**. Palette: warm paper bg (#EFE9DC, deliberately not generic AI cream), warm near-black dusk variant (#18150F) for dark/dramatic photos, one muted "aged brass" accent (#7C6A45) — no clay/terracotta. Type: Fraunces (display/serif) + Work Sans (body). No rounded cards, no drop shadows, images edge-to-edge. Design Critic (T2.3) conditions applied: section background follows the photo's own mood (light/dusk), never a flat cream square under a dark photo; only one motion signature (blur-up reveal); no stock UI chrome. Full detail of the other directions considered was not logged in this file — only the chosen one and the Critic's binding conditions.
 
 ## 13. Design Brief (fill in during T2; Creative Director owns this)
 - **Feel (3–4 words):** Intimate, Cinematic, Quiet, Premium
 - **Never:** corporate-template look; heavy animation that covers the photos; stock-looking UI chrome; slow first screen.
 - **Always:** photos come first; generous spacing; one restrained typographic system; mobile first.
 - **References (3–5 sites Tasnimul likes):** Elizabeth Messina, Scott Snyder, Levon Biss, Amanda Reymers
-- **Chosen direction:** TBD (palette, fonts, layout concept), recorded here once picked in T2.4.
+- **Chosen direction:** "Soft Gallery" (picked in T2.4). Palette: warm paper #EFE9DC / dusk #18150F / ink #2A251E / paper (on dusk) #E9E2D2 / accent "aged brass" #7C6A45. Type: Fraunces (display) + Work Sans (body). Tokens live in `site/css/tokens.css` — edit only that file to re-theme for a new client. Principles: photos are the content (no cards/shadows/gradients); section bg follows the photo's own mood; one motion signature only (blur-up); no tracked-out caps or decorative numbering.
 
 
 ## 14. Change Protocol (how we handle changed decisions)
@@ -172,10 +173,10 @@ Rule: one task at a time. Each task ends with a visible result and a "done when"
 ### Phase 2 — Creative direction (DESIGN FIRST: runs right after T0.1; Phases 1 and 3+ wait for the T2.7 gate)
 - [x] T2.0 Get 12–15 varied real sample photos from Saharear. Done 2026-11-22: 19 samples checked (3 portraits, close-ups, people, rural, night). Drone still skipped for the mockup phase.
 - [x] T2.1 Collect 3–5 reference sites; write the "Feel" words in section 13. Done 2026-11-22.
-- [ ] T2.2 Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea).
-- [ ] T2.3 Design Critic reviews the options. (CRITIC)
-- [ ] T2.4 Tasnimul narrows to the best 1–2 directions.
-- [ ] T2.5 Build the HTML mockup(s) with the real sample photos, mobile first, fed from a small `photos.json` (no hard-coded photos). Include a subtle watermark test. Aerial section = placeholder.
+- [x] T2.2 Creative Director proposes 2–3 distinct directions (palette, fonts, mood, layout idea). Done 2026-11-28.
+- [x] T2.3 Design Critic reviews the options. (CRITIC) Done 2026-11-28 — conditions in decisions log, baked into tokens.css.
+- [x] T2.4 Tasnimul narrows to the best 1–2 directions. Done 2026-11-28 — "Soft Gallery" chosen, recorded in section 13.
+- [ ] T2.5 Build the HTML mockup(s) with the real sample photos, mobile first, fed from a small `photos.json` (no hard-coded photos). Include a subtle watermark test. Aerial section = placeholder. **Stage 1 done** (`site/` scaffold, structure + motion + mood-driven sections, PLACEHOLDER_*.jpg stand-ins in photos.json) — not done until the 19 real sample photos replace the placeholders and a watermark test is visible.
 - [ ] T2.6 Show Saharear on his phone (max 2 feedback rounds). Ask: which fits his photos better, what he loves, what feels wrong.
 - [ ] T2.7 GATE: Saharear approves the design. Record the chosen direction in section 13. Phases 1 and 3+ do not start before this.
 - [ ] T2.8 Define design tokens (colors, type scale, spacing) in one CSS file.
