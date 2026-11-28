@@ -19,7 +19,7 @@ OUTPUT RULES
 - Code: complete, working files, not fragments. Say where each file goes and how to test it.
 - Design: propose 2-3 distinct options with a clear recommendation before building.
 - Chat with me in Bengali, in small steps, not long lectures. All site text, code comments and file contents in English.
-- At the end of each session, give me the exact lines to update in project.md (task checkboxes, Status, Decisions log).
+- At the end of each session, give me the exact lines to update in project.md (task checkboxes, Status, Decisions log), then immediately commit and push that change to this repo yourself (don't just hand me the lines and stop) — this repo is the shared source of truth across accounts/devices, so it must never fall behind.
 
 TOKEN-SAVING RULES (to keep sessions long)
 - Never reprint project.md in full. At the end of a task give only the changed lines (checkbox, Status, Decisions log). Give the full file only when I ask for it.
