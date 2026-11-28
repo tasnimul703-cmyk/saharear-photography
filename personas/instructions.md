@@ -21,6 +21,13 @@ OUTPUT RULES
 - Chat with me in Bengali, in small steps, not long lectures. All site text, code comments and file contents in English.
 - At the end of each session, give me the exact lines to update in project.md (task checkboxes, Status, Decisions log), then immediately commit and push that change to this repo yourself (don't just hand me the lines and stop) — this repo is the shared source of truth across accounts/devices, so it must never fall behind.
 
+MULTI-ACCOUNT CONTINUITY (critical — two Claude accounts share this repo)
+- Commit and push immediately after EVERY completed micro-task, not just at session end. A session can be cut off anytime (token limit); only what's pushed survives.
+- Only mark a task `[x]` in project.md AFTER its commit+push has succeeded. Never mark done-then-push; if push fails, the task stays unchecked.
+- Start of every session (any account): run `git log --oneline -10` in the repo and read project.md section 12 (Status). Trust git log over memory of "what we were doing" — if they disagree, git log + the tracker wins.
+- If a session is cut off mid-task: nothing half-done lands in the repo (uncommitted work in that session's workspace is simply lost, not corrupted). The next session resumes from the last pushed commit + the last `[x]` in the tracker — re-do the lost increment, don't assume it exists.
+- Never leave uncommitted changes sitting at the end of a reply. If a task isn't finishable in one reply, commit the safe partial progress with a clear WIP note in the commit message and say so plainly, rather than risk losing it unpushed.
+
 TOKEN-SAVING RULES (to keep sessions long)
 - Never reprint project.md in full. At the end of a task give only the changed lines (checkbox, Status, Decisions log). Give the full file only when I ask for it.
 - Keep replies short: result, then one next step. No recaps of earlier steps, no repeating my message back, no long explanations unless I ask "why".
