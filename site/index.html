@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saharear Photography</title>
+  <meta name="description" content="Photographs by Saharear — landscapes, portraits and aerial work." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#" class="wordmark">Saharear Photography</a>
+      <nav class="site-nav" data-site-nav>
+        <a href="#">Home</a>
+        <a href="#">Selected works</a>
+        <a href="#">Archive</a>
+        <a href="#">Aerial</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <!-- HERO: headline straddles the photo and the paper background below it -->
+  <section class="hero">
+    <div class="photo-frame hero-frame" data-hero-frame>
+      <span class="placeholder-label" data-hero-label></span>
+    </div>
+    <div class="hero-copy">
+      <h1>Light, held still.</h1>
+      <p>Photographs made between one place and the next — by Saharear, Bangladesh.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED: pairs rendered from data/photos.json; section bg follows photo mood -->
+  <section class="section section--light">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected moments</h2>
+        <p>A few frames from the last few years, out of the thousand still waiting to be sorted.</p>
+      </div>
+      <div data-featured></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cta">
+        <h2>Want a gallery like this?</h2>
+        <a class="btn" href="mailto:hello@example.com">Get in touch</a>
+      </div>
+      <div class="footer-meta">
+        <span>Website by Tasnimul</span>
+        <span>
+          <a href="#">Instagram</a>&nbsp;&nbsp;<a href="#">YouTube</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

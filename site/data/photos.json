@@ -1,0 +1,38 @@
+{
+  "_comment": "STUB for the T2.5 mockup only. Real schema per project.md section 5: filename | title | location | category | date | tier | order | alt text. 'mood' is added here so a section's background (light/dusk) follows the photo, not the other way round — this should become a real Sheet column before T1.1.",
+  "hero": {
+    "filename": "PLACEHOLDER_HERO.jpg",
+    "title": "Saharear Photography",
+    "alt": "Placeholder for the opening hero photograph"
+  },
+  "featured": [
+    {
+      "filename": "PLACEHOLDER_01.jpg",
+      "title": "Low tide, Kuakata",
+      "location": "Kuakata, Patuakhali",
+      "mood": "light",
+      "alt": "Placeholder — wide coastal landscape"
+    },
+    {
+      "filename": "PLACEHOLDER_02.jpg",
+      "title": "Portrait, late afternoon",
+      "location": "Jessore",
+      "mood": "light",
+      "alt": "Placeholder — close portrait"
+    },
+    {
+      "filename": "PLACEHOLDER_03.jpg",
+      "title": "Night market",
+      "location": "Khulna",
+      "mood": "dark",
+      "alt": "Placeholder — night street scene"
+    },
+    {
+      "filename": "PLACEHOLDER_04.jpg",
+      "title": "Rice fields before rain",
+      "location": "Jessore",
+      "mood": "dark",
+      "alt": "Placeholder — dramatic sky over fields"
+    }
+  ]
+}

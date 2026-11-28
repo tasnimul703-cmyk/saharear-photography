@@ -1,0 +1,73 @@
+/* ============================================================
+   DESIGN TOKENS — Saharear Photography
+   Direction B "Soft Gallery", revised per Design Critic (T2.3):
+   - warm paper tone, NOT the generic AI cream (#F4F1EA)
+   - dusk (dark) section variant for dramatic/night photos,
+     so we never force a white-sky photo and a night photo
+     onto the same flat background (see project.md section 10)
+   - one muted accent, no clay/terracotta
+   Edit ONLY this file to re-theme the whole site for a new client.
+   ============================================================ */
+
+:root {
+  /* ---- Color: core palette (6 named values) ---- */
+  --color-bg-light:   #EFE9DC; /* warm paper — default section background */
+  --color-bg-dusk:    #18150F; /* warm near-black — dramatic/night photo sections */
+  --color-ink:        #2A251E; /* charcoal text on light bg */
+  --color-paper:      #E9E2D2; /* warm off-white text on dusk bg */
+  --color-line:       #D5CBB6; /* hairline rules, light bg */
+  --color-accent:     #7C6A45; /* aged brass — links, focus ring, CTA underline ONLY */
+
+  /* derived, same hue family, no new colors */
+  --color-line-dusk:  #373124;
+  --color-ink-soft:   #5B5448;
+  --color-paper-soft: #B7AE9B;
+
+  /* ---- Type ---- */
+  /* Display: Fraunces — a soft, characterful serif for the logotype
+     and section headings. Carries the "intimate / cinematic" feel. */
+  --font-display: "Fraunces", Georgia, serif;
+  /* Body/UI: Work Sans — quiet humanist sans for nav, captions, body.
+     Deliberately not a default like Inter; stays out of the way. */
+  --font-body: "Work Sans", -apple-system, sans-serif;
+
+  --text-xs:   0.8125rem;   /* 13px — captions, meta */
+  --text-sm:   0.9375rem;   /* 15px — nav, small body */
+  --text-base: 1.0625rem;   /* 17px — body copy */
+  --text-lg:   1.375rem;    /* 22px — intro line */
+  --text-xl:   2rem;        /* 32px — section headings */
+  --text-2xl:  clamp(2.25rem, 5vw, 3.25rem);
+  --text-3xl:  clamp(2.75rem, 8vw, 5.75rem); /* hero logotype */
+
+  --leading-tight: 1.1;
+  --leading-body:  1.65; /* serif-adjacent body gets extra line-height */
+
+  /* ---- Space (one scale, used everywhere — no ad-hoc margins) ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  --radius: 0; /* images sit edge-to-edge; no card chrome anywhere */
+  --max-measure: 34rem; /* ~ line length cap for body text blocks */
+
+  --motion-slow: 900ms;
+  --motion-base: 450ms;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ============================================================
+   PRINCIPLES (recorded here, not enforced by code, for whoever
+   edits this later):
+   1. Photos are the content. No rounded cards, no drop shadows,
+      no decorative gradients behind images.
+   2. A photo's own mood picks its section background (light/dusk),
+      never the other way round.
+   3. One motion signature only: blur-up reveal on image load/scroll-
+      into-view. No per-card hover tricks beyond a quiet image scale.
+   4. No tracked-out ALL-CAPS labels, no "01/02" numbering unless the
+      content is an actual sequence (e.g. Archive page counts).
+   ============================================================ */

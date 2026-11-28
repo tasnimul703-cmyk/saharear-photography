@@ -1,0 +1,290 @@
+/* ============================================================
+   STYLE — Saharear Photography (mockup, T2.5 stage 1)
+   Structure + typography + the two section variants.
+   No real photos yet: .photo-frame is a placeholder block that
+   a real <img> will later replace (see js/main.js comments).
+   ============================================================ */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg-light);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  margin: 0;
+  font-weight: 500;
+}
+
+a { color: inherit; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+img { display: block; max-width: 100%; }
+
+.wrap {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding-inline: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .wrap { padding-inline: var(--space-5); }
+}
+
+/* ---------------------------------------------------------
+   Header / nav — quiet, sentence case, no logo chrome
+--------------------------------------------------------- */
+.site-header {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .site-header { padding: var(--space-4) var(--space-5); }
+}
+
+.site-header .wrap {
+  padding-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-paper);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.site-nav {
+  display: none;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+@media (min-width: 60rem) {
+  .site-nav { display: flex; }
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--color-paper);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color var(--motion-base) var(--ease);
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { border-color: var(--color-paper); }
+
+.nav-toggle {
+  display: inline-flex;
+  background: none;
+  border: none;
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  padding: var(--space-1);
+}
+@media (min-width: 60rem) {
+  .nav-toggle { display: none; }
+}
+
+/* ---------------------------------------------------------
+   Hero — the one bold move: the headline straddles the photo
+   and the paper background below it, instead of floating
+   centered on top of the image.
+--------------------------------------------------------- */
+.hero {
+  position: relative;
+}
+
+/* Scrim: guarantees the nav/wordmark stay legible no matter how bright
+   the hero photo is (project.md risk: photo moods vary, some are
+   bright white-sky). Independent of the photo itself. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(10,9,6,0.55), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-frame {
+  height: 86vh;
+  min-height: 26rem;
+}
+
+.hero-copy {
+  position: relative;
+  margin-top: calc(-1 * var(--space-6));
+  padding: 0 var(--space-3) var(--space-5);
+}
+@media (min-width: 48rem) {
+  .hero-copy {
+    margin-top: calc(-1 * var(--space-7));
+    padding: 0 var(--space-5) var(--space-6);
+    max-width: 44rem;
+  }
+}
+
+.hero-copy h1 {
+  font-size: var(--text-3xl);
+  color: var(--color-ink);
+}
+
+.hero-copy p {
+  margin-top: var(--space-3);
+  max-width: var(--max-measure);
+  font-size: var(--text-lg);
+  color: var(--color-ink-soft);
+}
+
+/* ---------------------------------------------------------
+   Section variants — background follows the photo's mood,
+   never the other way round (Critic condition, T2.3).
+--------------------------------------------------------- */
+.section {
+  padding: var(--space-6) 0;
+}
+
+.section--light { background: var(--color-bg-light); color: var(--color-ink); }
+.section--dusk  { background: var(--color-bg-dusk);  color: var(--color-paper); }
+
+.section--dusk .section-head p,
+.section--dusk .caption-loc { color: var(--color-paper-soft); }
+
+.section-head {
+  margin-bottom: var(--space-5);
+  max-width: var(--max-measure);
+}
+.section-head h2 { font-size: var(--text-xl); }
+.section-head p  { margin-top: var(--space-1); color: var(--color-ink-soft); }
+
+/* ---------------------------------------------------------
+   Gallery pair — one large + one small frame, never a uniform
+   grid of identical squares.
+--------------------------------------------------------- */
+.pair {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .pair {
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-4);
+    align-items: end;
+  }
+  .pair.pair--reverse { grid-template-columns: 1fr 1.6fr; }
+  .pair.pair--reverse .figure:first-child { order: 2; }
+}
+
+.figure { margin: 0; }
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--placeholder-bg, #BDB29B);
+  overflow: hidden;
+}
+.pair .figure:first-child .photo-frame { aspect-ratio: 3 / 4; }
+.pair .figure:last-child  .photo-frame { aspect-ratio: 4 / 5; }
+.hero-frame.photo-frame  { aspect-ratio: auto; }
+
+/* blur-up reveal — the single motion signature on the whole site */
+.photo-frame img,
+.photo-frame .placeholder-label {
+  filter: blur(18px);
+  transform: scale(1.04);
+  opacity: 0;
+  transition:
+    filter var(--motion-slow) var(--ease),
+    transform var(--motion-slow) var(--ease),
+    opacity var(--motion-base) linear;
+}
+.photo-frame.is-loaded img,
+.photo-frame.is-loaded .placeholder-label {
+  filter: blur(0);
+  transform: scale(1);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame img,
+  .photo-frame .placeholder-label { transition: none; filter: none; transform: none; opacity: 1; }
+}
+
+.placeholder-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2);
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.75);
+  font-family: var(--font-body);
+}
+
+.caption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.caption-loc { color: var(--color-ink-soft); }
+
+/* ---------------------------------------------------------
+   Footer — credit + CTA, quiet, not a corporate-template bar
+--------------------------------------------------------- */
+.site-footer {
+  background: var(--color-bg-dusk);
+  color: var(--color-paper);
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.footer-cta h2 {
+  font-size: var(--text-2xl);
+  max-width: 28rem;
+}
+
+.footer-cta a.btn {
+  display: inline-block;
+  margin-top: var(--space-4);
+  text-decoration: none;
+  color: var(--color-paper);
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 4px;
+  font-size: var(--text-lg);
+}
+
+.footer-meta {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line-dusk);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-paper-soft);
+}
+.footer-meta a { text-decoration: underline; text-underline-offset: 3px; }
