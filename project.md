@@ -230,3 +230,14 @@ Rule: one task at a time. Each task ends with a visible result and a "done when"
 - [ ] T8.1 Write the "clone for a new client" checklist (swap photos, text, colors, domain).
 - [ ] T8.2 Write the short pitch message for Saharear to send to his foreign friends.
 - [ ] T8.3 Write the free-vs-paid offer summary (what each tier includes).
+
+## 16. Site File Map (orientation only — read this, not the code, to see what exists; read the actual file only when editing it)
+Rule: update this table in the same commit that adds, renames, or meaningfully changes a file. One line per file, not a diff.
+
+| File | What's in it | Last touched |
+|---|---|---|
+| `site/index.html` | Home page: header/nav, hero (full-bleed photo + headline straddling it), "Selected moments" section (featured pairs mounted from JS), footer (credit + CTA + social links). Only page built so far. | T2.5 stage 1 |
+| `site/css/tokens.css` | Design tokens for the "Soft Gallery" direction: color palette (warm paper + dusk variants, one brass accent), type (Fraunces + Work Sans), spacing scale, motion durations. Edit ONLY this file to re-theme for a new client. | T2.2–T2.4 |
+| `site/css/style.css` | All layout/structure/motion CSS: header, hero, section light/dusk variants, gallery pair layout, blur-up reveal animation, footer. No hard-coded colors (reads tokens.css). | T2.5 stage 1 |
+| `site/js/main.js` | Fetches `data/photos.json`, renders hero + featured pairs into placeholder `.photo-frame` divs, wires blur-up reveal (IntersectionObserver) and mobile nav toggle. Placeholder-frame builder is the one thing to swap for a real `<picture>` later. | T2.5 stage 1 |
+| `site/data/photos.json` | STUB data only — placeholder hero + 4 featured entries with fake filenames. Real schema (full columns) defined in section 5; real content arrives via the Phase 1 Google Sheet export. | T2.5 stage 1 |
