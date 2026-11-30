@@ -1,14 +1,25 @@
 /* ============================================================
-   main.js — Saharear Photography (mockup, T2.5 stage 1)
+   main.js — Saharear Photography (mockup, T2.5 stage 2)
    Renders the hero + featured pairs FROM data/photos.json —
    nothing photo-specific is hard-coded in index.html, per the
    "zero lock-in" constraint in project.md section 3.
 
-   Right now every photo is a .photo-frame placeholder div. When
-   real photos arrive (T3.x), swap the placeholder div builder
-   below for a real <picture>/<img srcset> and keep everything
-   else (blur-up observer, pair layout) unchanged.
+   T2.5 stage 2: real sample photos replace the stage-1 placeholder
+   blocks. Each photo is now a real <img>, lazy-loaded, with the
+   same blur-up reveal as before. A watermark test is included:
+   SITE_NAME below is read from one place (swap it to re-brand a
+   clone for another client), and it is only overlaid on photos
+   whose photos.json entry says hasBakedSignature: false — many of
+   Saharear's own exports already carry his own cursive signature,
+   so we never stack a second mark on top of it.
+
+   Still placeholder/mockup-grade: no responsive srcset/sizes yet
+   (one 1600px-wide WebP per photo) and no real pagination/
+   virtualization — that is Phase 3/4 work (project.md T3.x/T4.5),
+   not this stage.
    ============================================================ */
+
+const SITE_NAME = "Saharear Photography";
 
 async function loadPhotos() {
   const res = await fetch("data/photos.json");
@@ -16,19 +27,32 @@ async function loadPhotos() {
   return res.json();
 }
 
-function placeholderFrame(photo, extraClass) {
+function photoFrame(photo, extraClass) {
   const frame = document.createElement("div");
   frame.className = `photo-frame ${extraClass || ""}`;
-  // mood -> background tint, so a dark/dramatic photo never sits on
-  // a flat cream square (Design Critic condition, T2.3)
+  // mood -> background tint behind the image while it loads, so a
+  // dark/dramatic photo never flashes a flat cream square first
+  // (Design Critic condition, T2.3).
   frame.style.setProperty(
     "--placeholder-bg",
     photo.mood === "dark" ? "#2E2A20" : "#BDB29B"
   );
-  const label = document.createElement("span");
-  label.className = "placeholder-label";
-  label.textContent = `${photo.filename} — ${photo.alt}`;
-  frame.appendChild(label);
+
+  const img = document.createElement("img");
+  img.src = photo.filename;
+  img.alt = photo.alt || "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  frame.appendChild(img);
+
+  if (!photo.hasBakedSignature) {
+    const mark = document.createElement("span");
+    mark.className = "watermark";
+    mark.textContent = SITE_NAME;
+    mark.setAttribute("aria-hidden", "true");
+    frame.appendChild(mark);
+  }
+
   return frame;
 }
 
@@ -36,12 +60,25 @@ function renderHero(hero) {
   // The frame element already exists in index.html with fixed height
   // (see hero-frame CSS) so layout never collapses if this fails.
   const frame = document.querySelector("[data-hero-frame]");
-  const label = document.querySelector("[data-hero-label]");
   frame.style.setProperty(
     "--placeholder-bg",
     hero.mood === "dark" ? "#2E2A20" : "#BDB29B"
   );
-  label.textContent = `${hero.filename} — ${hero.alt}`;
+  frame.innerHTML = "";
+
+  const img = document.createElement("img");
+  img.src = hero.filename;
+  img.alt = hero.alt || "";
+  img.decoding = "async";
+  frame.appendChild(img);
+
+  if (!hero.hasBakedSignature) {
+    const mark = document.createElement("span");
+    mark.className = "watermark";
+    mark.textContent = SITE_NAME;
+    mark.setAttribute("aria-hidden", "true");
+    frame.appendChild(mark);
+  }
 }
 
 function renderFeatured(list) {
@@ -54,7 +91,7 @@ function renderFeatured(list) {
     pairData.forEach((photo) => {
       const figure = document.createElement("figure");
       figure.className = "figure";
-      figure.appendChild(placeholderFrame(photo));
+      figure.appendChild(photoFrame(photo));
 
       const caption = document.createElement("figcaption");
       caption.className = "caption";
@@ -105,6 +142,8 @@ async function init() {
     // browser. Serve it instead, e.g.: python3 -m http.server
     console.warn(err.message, "— serve this folder over http to see the gallery render.");
   }
+  // Re-observe on a short delay too: images inserted above are already
+  // in the DOM by the time this runs, since render is synchronous.
   observeBlurUp();
 }
 
