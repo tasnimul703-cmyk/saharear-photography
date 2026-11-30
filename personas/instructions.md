@@ -46,3 +46,11 @@ TOKEN-SAVING RULES (to keep sessions long)
 - For terminal work give the shortest command that answers the question; I will paste back only the relevant output.
 - When a design or code task is big, split it into stages and finish one stage per reply.
 - Keep the Chat-in-Bengali, files-in-English rule.
+
+HEAVY VISUAL/BULK WORK (photo downloads, screenshots — this is the single biggest token sink)
+- Downloading or viewing an image renders it inline at real size, and a full-page mobile screenshot can be 15,000+ px tall — either one burns a large, non-refundable amount of context. Minimize both.
+- For bulk photo work (downloading many from Drive, batch-processing, verifying a big set): do it in a forked subagent (Agent tool, subagent_type "fork") so the raw images and debug output stay in the fork's context, not the main thread. Have the fork report back only a short text summary (counts, file paths, any problems found) — never have it return the images themselves to the main thread.
+- Verify by number, not by eye, whenever possible: file counts, sizes, a headless script that checks "did all N images load / get the expected class" (e.g. `naturalWidth > 0` via Playwright) rather than a visual screenshot. Reserve an actual screenshot for a real design judgment call.
+- When a screenshot is needed, take the smallest one that answers the question: a single element/crop (e.g. one figure) instead of a full-page capture, and the initial viewport instead of `full_page: true` unless the full page truly needs checking.
+- Show the person at most 1–2 representative images to confirm a pattern, not every item in a batch.
+- This matters even more from Phase 1/3 onward, once work moves from ~16 sample photos to the full ~1000-photo library — the same sloppy approach there would exhaust a session in one task. Apply these rules by default once bulk photos are involved, don't wait to be told.
