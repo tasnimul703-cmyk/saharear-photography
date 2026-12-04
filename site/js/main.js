@@ -43,6 +43,12 @@ function photoFrame(photo, extraClass) {
   img.alt = photo.alt || "";
   img.loading = "lazy";
   img.decoding = "async";
+  // Optional per-photo crop anchor for wide/landscape shots dropped into a
+  // tighter portrait grid slot (object-fit: cover crops left/right by
+  // default from the center — "focus" shifts that anchor so the subject
+  // isn't cut off). Data-driven: set in photos.json, nothing photo-specific
+  // hard-coded here (T2.6 fix, friend-review feedback on the bulbul photo).
+  if (photo.focus) img.style.objectPosition = photo.focus;
   frame.appendChild(img);
 
   if (!photo.hasBakedSignature) {
@@ -70,6 +76,7 @@ function renderHero(hero) {
   img.src = hero.filename;
   img.alt = hero.alt || "";
   img.decoding = "async";
+  if (hero.focus) img.style.objectPosition = hero.focus;
   frame.appendChild(img);
 
   if (!hero.hasBakedSignature) {

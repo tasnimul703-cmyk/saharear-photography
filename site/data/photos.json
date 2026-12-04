@@ -119,7 +119,8 @@
       "location": "Location TBD",
       "mood": "light",
       "hasBakedSignature": true,
-      "alt": "A red-whiskered bulbul perched at the top of a shrub"
+      "alt": "A red-whiskered bulbul perched at the top of a shrub",
+      "focus": "97% 50%"
     },
     {
       "filename": "images/samples/2016-08-03-15-43-19.webp",
