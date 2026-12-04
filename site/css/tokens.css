@@ -7,6 +7,12 @@
      onto the same flat background (see project.md section 10)
    - one muted accent, no clay/terracotta
    Edit ONLY this file to re-theme the whole site for a new client.
+
+   T2.8 sign-off (2026-12-04): confirmed as the single source for
+   color/type/space. Two stray hard-coded placeholder-bg hex values
+   in js/main.js and style.css (left over from T2.5) were found and
+   replaced with var(--color-bg-dusk) / var(--color-paper-soft) so
+   nothing outside this file names a color.
    ============================================================ */
 
 :root {

@@ -35,7 +35,7 @@ function photoFrame(photo, extraClass) {
   // (Design Critic condition, T2.3).
   frame.style.setProperty(
     "--placeholder-bg",
-    photo.mood === "dark" ? "#2E2A20" : "#BDB29B"
+    photo.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
   );
 
   const img = document.createElement("img");
@@ -68,7 +68,7 @@ function renderHero(hero) {
   const frame = document.querySelector("[data-hero-frame]");
   frame.style.setProperty(
     "--placeholder-bg",
-    hero.mood === "dark" ? "#2E2A20" : "#BDB29B"
+    hero.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
   );
   frame.innerHTML = "";
 

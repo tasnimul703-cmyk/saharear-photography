@@ -206,7 +206,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  background: var(--placeholder-bg, #BDB29B);
+  background: var(--placeholder-bg, var(--color-paper-soft));
   overflow: hidden;
 }
 .pair .figure:first-child .photo-frame { aspect-ratio: 3 / 4; }
