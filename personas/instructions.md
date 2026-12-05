@@ -47,6 +47,8 @@ TOKEN-SAVING RULES (to keep sessions long)
 - For terminal work give the shortest command that answers the question; I will paste back only the relevant output.
 - When a design or code task is big, split it into stages and finish one stage per reply.
 - Keep the Chat-in-Bengali, files-in-English rule.
+- Before loading any skill or reference doc (e.g. a Google Workspace skill's `references/*.md`), first judge which section the task actually needs (e.g. "Create" + "Write values" for a simple CMS sheet, not financial-model or charting rules) and read only that section, not the whole file. Only read the full file if the task is genuinely broad or unclear which section applies.
+- A tool search or connector call can return long schemas/instructions by itself — that's unavoidable, but never repeat the same search twice in one session.
 
 HEAVY VISUAL/BULK WORK (photo downloads, screenshots — this is the single biggest token sink)
 - Downloading or viewing an image renders it inline at real size, and a full-page mobile screenshot can be 15,000+ px tall — either one burns a large, non-refundable amount of context. Minimize both.
