@@ -1,0 +1,22 @@
+{
+  "_comment": "T1.6: generated export from the Photo CMS Google Sheet (https://docs.google.com/spreadsheets/d/1w_I0Du95pyHqI1_DfVJTLZuAW_CogvwfklMK4AENepk/edit), filtered to tier Hero/Selected (excludes blank/Archive/Hide and the EXAMPLE-DO-NOT-USE row), sorted Hero-then-Selected by `order`. Re-run tools/export-photos.gs (or redo this export) whenever the Sheet changes -- this file is NOT the live source of truth, the Sheet is. Only Hero rows exist so far; T1.3 (Selected star pass) hasn't happened yet, so this will grow once that's done. Phase 4 will decide how this maps into site/data/photos.json (mood, hasBakedSignature, and processed webp filenames are Phase 3/4 concerns, not in the Sheet).",
+  "generated": "2026-12-05",
+  "photos": [
+    { "filename": "IMG_2360.JPG", "title": "Light, held still", "location": "", "category": "", "date": "", "tier": "Hero", "order": 1, "alt": "A small wooden passenger boat crosses a wide, pale river under an overcast sky, one man holding an umbrella at the bow" },
+    { "filename": "IMG_2311.JPG", "title": "Street portrait, market day", "location": "", "category": "", "date": "", "tier": "Hero", "order": 2, "alt": "Two men pause for a portrait on a rainy street, one with his hand on the other's shoulder" },
+    { "filename": "IMG_2847.JPG", "title": "By lamplight", "location": "", "category": "", "date": "", "tier": "Hero", "order": 3, "alt": "A young man sits beside an oil lamp at night, the moon visible behind him" },
+    { "filename": "IMG_2335.JPG", "title": "Bathing the herd", "location": "", "category": "", "date": "", "tier": "Hero", "order": 4, "alt": "Two men bathe a small herd of water buffalo in a river" },
+    { "filename": "IMG_20240721_094017.jpg", "title": "Moonrise over the ruins", "location": "", "category": "", "date": "", "tier": "Hero", "order": 5, "alt": "A full moon rises behind the weathered brick walls of an old ruined building at night" },
+    { "filename": "IMG_3481.JPG", "title": "Wildflowers after rain", "location": "", "category": "", "date": "", "tier": "Hero", "order": 6, "alt": "Dew-covered yellow wildflowers rising above a field" },
+    { "filename": "IMG_3505.JPG", "title": "Winter fog, morning ride", "location": "", "category": "", "date": "", "tier": "Hero", "order": 7, "alt": "A cyclist rides through dense morning fog on a tree-lined village road" },
+    { "filename": "IMG_2943.JPG", "title": "Harvest", "location": "", "category": "", "date": "", "tier": "Hero", "order": 8, "alt": "Three women harvest rice by hand in a paddy field" },
+    { "filename": "IMG_0265.JPG", "title": "Water lilies", "location": "", "category": "", "date": "", "tier": "Hero", "order": 9, "alt": "Purple water lilies rising among lily pads after rain" },
+    { "filename": "IMG_0089.JPG", "title": "Feeding time", "location": "", "category": "", "date": "", "tier": "Hero", "order": 10, "alt": "A small bird perched on a branch, holding food in its beak" },
+    { "filename": "IMG_0229.JPG", "title": "Carrying home", "location": "", "category": "", "date": "", "tier": "Hero", "order": 11, "alt": "Two women in saris walk down a tree-lined road, each carrying a bundle on her head" },
+    { "filename": "IMG_2133.JPG", "title": "River crossing", "location": "", "category": "", "date": "", "tier": "Hero", "order": 12, "alt": "A passenger boat crosses a wide river under an overcast sky, near a bridge pillar" },
+    { "filename": "20191101094633_IMG_1322.jpg", "title": "Fish market, after dark", "location": "", "category": "", "date": "", "tier": "Hero", "order": 13, "alt": "Vendors sit among fish laid out on ice under hanging lights at a night market" },
+    { "filename": "2016-10-07-14-30-04.jpg", "title": "Butterfly study", "location": "", "category": "", "date": "", "tier": "Hero", "order": 14, "alt": "A blue pansy butterfly resting on a leaf, shown with a heavy cracked-texture filter" },
+    { "filename": "IMG_0038.JPG", "title": "Red-whiskered bulbul", "location": "", "category": "", "date": "", "tier": "Hero", "order": 15, "alt": "A red-whiskered bulbul perched at the top of a shrub" },
+    { "filename": "2016-08-03_15.43.19.jpg", "title": "Snail on wet stone", "location": "", "category": "", "date": "", "tier": "Hero", "order": 16, "alt": "A garden snail crossing a wet stone surface" }
+  ]
+}

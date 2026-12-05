@@ -98,10 +98,17 @@ function listImageFilenames_(folder, recurse) {
   return names;
 }
 
-/** Adds a "Photo CMS" menu to the sheet so this can be run without opening the script editor. */
+/**
+ * Adds a "Photo CMS" menu to the sheet so this (and export-photos.gs, if
+ * also installed) can be run without opening the script editor.
+ * NOTE: only one onOpen() may exist per Apps Script project -- if you
+ * install export-photos.gs too, delete its onOpen() (it has a comment
+ * marking it) and keep this one, which already lists both items.
+ */
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Photo CMS')
     .addItem('Sync new photos from Drive', 'syncPhotosFromDrive')
+    .addItem('Export Hero + Selected to JSON', 'exportPhotosJson')
     .addToUi();
 }
