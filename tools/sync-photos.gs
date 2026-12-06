@@ -1,19 +1,25 @@
 /**
- * Saharear Photography — Photo CMS sync script (T1.2)
+ * Saharear Photography — Photo CMS sync script (T1.2, updated 2026-12-06 for T1.3 v2)
  *
- * Lists image files in a Google Drive folder and appends any filename not
- * already in the Sheet's "filename" column, as a new row with every other
- * column left blank for Tasnimul/Saharear to fill in by hand.
+ * CATEGORY-SUBFOLDER MODE (current): SOURCE_FOLDER_ID is the main library
+ * folder. Only photos inside its *direct subfolders* (e.g. Nature,
+ * Landscape, Wildlife...) count as Selected -- each such photo is appended
+ * with tier=Selected and category = that subfolder's name, already filled
+ * in. Any photo sitting loose in the main folder itself (not inside a
+ * category subfolder) is ignored entirely -- not added as a blank row,
+ * because it isn't an approved/selected photo yet, just unsorted.
  *
- * Safe to run again any time new photos are added to the Drive folder —
- * it never touches existing rows, and never adds the same filename twice.
+ * Safe to run again any time Saharear adds more photos to a category
+ * folder -- it never touches existing rows, and never adds the same
+ * filename twice (matched by filename only, so don't reuse a filename
+ * across two different category folders).
  *
  * SETUP (one time):
  *   1. Open the "Saharear Photography — Photo CMS" sheet.
  *   2. Extensions > Apps Script.
  *   3. Delete any placeholder code, paste this whole file in, save.
- *   4. Set SOURCE_FOLDER_ID below to the Drive folder that holds the
- *      real photo library (not the 16-photo mockup sample folder).
+ *   4. Set SOURCE_FOLDER_ID below to the main Drive library folder (the
+ *      one whose direct subfolders are the categories).
  *   5. Run > syncPhotosFromDrive. The first run asks you to authorize
  *      (it only needs access to this one sheet + the folder you name).
  *
@@ -24,10 +30,6 @@
 
 // ---- CONFIG — edit this one line when the real library folder is known ----
 const SOURCE_FOLDER_ID = 'PASTE_DRIVE_FOLDER_ID_HERE';
-// Set true to also walk into subfolders of SOURCE_FOLDER_ID, false to only
-// read files directly inside it (flip this once the library's real
-// structure is confirmed — see project.md T0.2).
-const INCLUDE_SUBFOLDERS = false;
 
 const IMAGE_MIME_TYPES = [
   'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/tiff'
@@ -59,43 +61,49 @@ function syncPhotosFromDrive() {
     if (name) existing.add(name);
   }
 
-  const folder = DriveApp.getFolderById(SOURCE_FOLDER_ID);
-  const foundNames = listImageFilenames_(folder, INCLUDE_SUBFOLDERS);
+  const mainFolder = DriveApp.getFolderById(SOURCE_FOLDER_ID);
+  const found = listCategorizedPhotos_(mainFolder); // [{name, category}, ...], subfolders only
 
-  const newNames = foundNames.filter(name => !existing.has(name)).sort();
+  const toAdd = found.filter(p => !existing.has(p.name));
 
-  if (newNames.length === 0) {
-    SpreadsheetApp.getUi().alert('No new photos found — everything in the folder is already in the sheet.');
+  if (toAdd.length === 0) {
+    SpreadsheetApp.getUi().alert('No new categorized photos found — everything already in a category subfolder is already in the sheet.');
     return;
   }
 
   const startRow = sheet.getLastRow() + 1;
-  const rows = newNames.map(name => [name, '', '', '', '', '', '', '']);
+  // filename | title | location | category | date | tier | order | alt
+  const rows = toAdd.map(p => [p.name, '', '', p.category, '', 'Selected', '', '']);
   sheet.getRange(startRow, 1, rows.length, 8).setValues(rows);
 
   SpreadsheetApp.getUi().alert(
-    `Added ${newNames.length} new photo${newNames.length === 1 ? '' : 's'} to the sheet. ` +
-    'Fill in title / location / category / date / tier / order / alt text for each.'
+    `Added ${toAdd.length} new photo${toAdd.length === 1 ? '' : 's'} to the sheet, tier=Selected, category filled in from its folder. ` +
+    'Fill in title / location / date / order / alt text for each.'
   );
 }
 
-/** Returns a de-duplicated array of image filenames under the given folder. */
-function listImageFilenames_(folder, recurse) {
-  const names = [];
-  const files = folder.getFiles();
-  while (files.hasNext()) {
-    const file = files.next();
-    if (IMAGE_MIME_TYPES.indexOf(file.getMimeType()) !== -1) {
-      names.push(file.getName());
+/**
+ * Walks the DIRECT subfolders of mainFolder only (one level — a category
+ * subfolder's own subfolders, if any, are not walked, to keep "category"
+ * unambiguous). Returns [{name, category}] for every image file found,
+ * category = the subfolder's name. Files sitting loose in mainFolder
+ * itself (not in any subfolder) are not included.
+ */
+function listCategorizedPhotos_(mainFolder) {
+  const results = [];
+  const subfolders = mainFolder.getFolders();
+  while (subfolders.hasNext()) {
+    const sub = subfolders.next();
+    const category = sub.getName();
+    const files = sub.getFiles();
+    while (files.hasNext()) {
+      const file = files.next();
+      if (IMAGE_MIME_TYPES.indexOf(file.getMimeType()) !== -1) {
+        results.push({ name: file.getName(), category: category });
+      }
     }
   }
-  if (recurse) {
-    const subfolders = folder.getFolders();
-    while (subfolders.hasNext()) {
-      names.push(...listImageFilenames_(subfolders.next(), true));
-    }
-  }
-  return names;
+  return results;
 }
 
 /**
