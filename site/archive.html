@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archive — Saharear Photography</title>
+  <meta name="description" content="The full photo archive by Saharear, filterable by category and location." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header site-header--inner">
+    <div class="wrap">
+      <a href="index.html" class="wordmark">Saharear Photography</a>
+      <nav class="site-nav" data-site-nav>
+        <a href="index.html">Home</a>
+        <a href="selected-works.html">Selected works</a>
+        <a href="archive.html" aria-current="page">Archive</a>
+        <a href="#">Aerial</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <section class="section section--light works-intro">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Archive</h2>
+        <p>The full collection, filterable by category and location.</p>
+      </div>
+
+      <!-- Category filter: populated from data/photos data (category field), same pattern as Selected Works. -->
+      <div class="filter-nav" data-filter-nav-category role="group" aria-label="Filter by category"></div>
+
+      <!-- Location filter: placeholder only for now -- most photos have no location data yet
+           (Saharear not reachable to confirm locations; left blank rather than invented, see project.md section 9).
+           Wired up once location data exists; harmless/empty if no locations are present. -->
+      <div class="filter-nav" data-filter-nav-location role="group" aria-label="Filter by location"></div>
+    </div>
+  </section>
+
+  <section class="section section--light works-grid-section">
+    <div class="wrap">
+      <div class="works-grid" data-archive-grid></div>
+      <p class="works-empty" data-archive-empty hidden>No photos match these filters.</p>
+      <div class="archive-load-more" data-archive-load-more-wrap hidden>
+        <button class="btn btn--outline" type="button" data-archive-load-more>Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cta">
+        <h2>Want a gallery like this?</h2>
+        <a class="btn" href="mailto:hello@example.com">Get in touch</a>
+      </div>
+      <div class="footer-meta">
+        <span>Website by Tasnimul</span>
+        <span>
+          <a href="#">Instagram</a>&nbsp;&nbsp;<a href="#">YouTube</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- js/archive.js not written yet -- T4.5 sub-task 3 -->
+</body>
+</html>
