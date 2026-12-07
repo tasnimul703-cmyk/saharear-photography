@@ -7,11 +7,14 @@
    Sub-task 1 (done): markup + CSS scaffold, mounted hidden.
    Sub-task 2 (done): open/close -- close button, backdrop click,
    Esc key.
-   Sub-task 3 (this one): the lightbox now holds a photo LIST +
+   Sub-task 3 (done): the lightbox now holds a photo LIST +
    current index (not just one photo); prev()/next() step through
    it with wraparound, wired to the nav buttons and the ←/→ keys.
-   Still to come: swipe (4), preloading (5), wiring each page's own
-   photo cards to call Lightbox.open() (6), motion (7).
+   Sub-task 4 (this one): touch swipe on the stage -- left swipe
+   goes next, right swipe goes prev. A horizontal threshold keeps a
+   vertical scroll/tap from being mistaken for a swipe.
+   Still to come: preloading (5), wiring each page's own photo
+   cards to call Lightbox.open() (6), motion (7).
 
    window.Lightbox = { open, close, isOpen } -- open's signature
    changed this sub-task: open(photos, index), not open({src,...}).
@@ -86,6 +89,34 @@ function prevPhoto() {
   renderCurrent();
 }
 
+const SWIPE_THRESHOLD_PX = 40; // minimum horizontal travel to count as a swipe, not a tap/scroll
+
+function wireSwipe(stage) {
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  });
+
+  stage.addEventListener("touchend", (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    // Require the swipe to be mostly horizontal so a vertical
+    // scroll/drag on the page isn't read as a photo change.
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) nextPhoto();
+    else prevPhoto();
+  });
+}
+
 function wireLightbox(el) {
   el.querySelector("[data-lightbox-close]").addEventListener("click", closeLightbox);
   el.querySelector("[data-lightbox-prev]").addEventListener("click", prevPhoto);
@@ -103,6 +134,8 @@ function wireLightbox(el) {
     else if (e.key === "ArrowRight") nextPhoto();
     else if (e.key === "ArrowLeft") prevPhoto();
   });
+
+  wireSwipe(el.querySelector(".lightbox-stage"));
 }
 
 function initLightbox() {
