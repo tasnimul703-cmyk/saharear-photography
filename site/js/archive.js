@@ -169,6 +169,7 @@ function wireNavToggle() {
   btn.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Close" : "Menu";
   });
 }
 
