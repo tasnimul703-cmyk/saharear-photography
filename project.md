@@ -211,7 +211,7 @@ Rule: one task at a time. Each task ends with a visible result and a "done when"
 - [ ] T4.2 Home: hero + intro line + 12–15 Hero works + link onward.
 - [x] T4.3 Selected Works page, grouped by category/collection. Done 2026-12-07 — `site/selected-works.html` + `site/js/selected-works.js`: category filter chips (built from the data, nothing hard-coded) + a responsive grid, reusing the existing photo-frame/watermark/blur-up pattern from the home page. Headless-checked (16/16 cards render, filter toggling works, no JS errors). Currently all 16 sample photos show one category ("Uncategorized" — honest, these predate T1.3's category subfolders); once T3.4 processes the 86 now-categorized photos and they're wired into the data, real category chips (Wildlife/Landscape/Abstract/Flower/Street & Portrait) will appear automatically, no code change needed.
 - [ ] T4.4 Lightbox: keyboard, swipe, preloading, close behavior.
-- [ ] T4.5 Archive page: filters (category, location), paginated or virtualized, lazy loading.
+- [ ] T4.5 Archive page: filters (category, location), paginated or virtualized, lazy loading. Data strategy decided 2026-12-07 — "Load more" batch rendering (24 photos/batch, grid-friendly), not a virtualization library: keeps the "never load all photos at once" rule without adding a heavy dependency. Category/location filters reset to the first batch. Lightbox (keyboard/swipe) deferred to its own later micro-task, out of scope here.
 - [ ] T4.6 Aerial page: YouTube click-to-load facade + captions.
 - [ ] T4.7 About page.
 - [ ] T4.8 Contact page: Formspree or mailto + Instagram/YouTube links.
