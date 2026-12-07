@@ -1,0 +1,227 @@
+/* ============================================================
+   archive.js — Archive page (T4.5)
+   Full photo set, filterable by category AND location (combined,
+   not either/or), rendered in "Load more" batches of BATCH_SIZE
+   so the full ~1000-photo library is never loaded into the DOM
+   at once (project.md section 15, T4.5 data-strategy decision).
+
+   Nothing photo-specific is hard-coded: categories, locations and
+   the photo list itself all come from data/photos.json. Once T3.4
+   processes the 86 now-categorized photos (T1.3) into real site
+   data, this same code renders and filters them with no changes --
+   same "zero lock-in" pattern already used in selected-works.js.
+
+   Lightbox (keyboard/swipe) is out of scope here -- its own later
+   micro-task, per the T4.5 decision note in project.md.
+   ============================================================ */
+
+const SITE_NAME = "Saharear Photography";
+const ALL_LABEL = "All";
+const BATCH_SIZE = 24;
+
+// Sentinel used elsewhere in the project (site/data/photos.json) for a photo
+// whose real location is not yet known -- see project.md section 9 /
+// decisions log, 2026-11-30. Not a real location, so it is excluded when
+// deciding whether the location filter has anything meaningful to show.
+const UNKNOWN_LOCATION = "Location TBD";
+
+let allItems = [];      // every photo in data/photos.json, unfiltered
+let filtered = [];      // allItems after the current category+location filter
+let visibleCount = 0;   // how many of `filtered` are currently rendered
+let activeCategory = ALL_LABEL;
+let activeLocation = ALL_LABEL;
+
+async function loadPhotos() {
+  const res = await fetch("data/photos.json");
+  if (!res.ok) throw new Error("Could not load data/photos.json");
+  return res.json();
+}
+
+function allPhotos(data) {
+  // Same pool selected-works.js uses today (hero + featured). The Archive
+  // page is meant to show the full library; once T3.4/T1.3's processed
+  // output is wired into the data, it joins this same array automatically.
+  return [data.hero, ...data.featured].filter(Boolean);
+}
+
+function uniqueValues(photos, field, fallback) {
+  const seen = new Set();
+  photos.forEach((p) => seen.add(p[field] || fallback));
+  return Array.from(seen).sort((a, b) => a.localeCompare(b));
+}
+
+function renderFilterGroup(mountSelector, values, getActive, onSelect) {
+  const mount = document.querySelector(mountSelector);
+  if (!mount) return;
+  mount.innerHTML = "";
+  const labels = [ALL_LABEL, ...values];
+
+  labels.forEach((label) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.textContent = label;
+    const isActive = label === getActive();
+    btn.setAttribute("aria-pressed", String(isActive));
+    if (isActive) btn.classList.add("is-active");
+    btn.addEventListener("click", () => {
+      mount.querySelectorAll(".filter-chip").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+      onSelect(label);
+    });
+    mount.appendChild(btn);
+  });
+}
+
+function photoCard(photo) {
+  const figure = document.createElement("figure");
+  figure.className = "figure works-card";
+
+  const frame = document.createElement("div");
+  frame.className = "photo-frame works-frame";
+  frame.style.setProperty(
+    "--placeholder-bg",
+    photo.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
+  );
+
+  const img = document.createElement("img");
+  img.src = photo.filename;
+  img.alt = photo.alt || "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  if (photo.focus) img.style.objectPosition = photo.focus;
+  frame.appendChild(img);
+
+  if (!photo.hasBakedSignature) {
+    const mark = document.createElement("span");
+    mark.className = "watermark";
+    mark.textContent = SITE_NAME;
+    mark.setAttribute("aria-hidden", "true");
+    frame.appendChild(mark);
+  }
+
+  figure.appendChild(frame);
+
+  const caption = document.createElement("figcaption");
+  caption.className = "caption";
+  caption.innerHTML = `${photo.title}<br><span class="caption-loc">${photo.location}</span>`;
+  figure.appendChild(caption);
+
+  return figure;
+}
+
+function applyFilters() {
+  filtered = allItems.filter((p) => {
+    const categoryOk = activeCategory === ALL_LABEL || (p.category || "Uncategorized") === activeCategory;
+    const locationOk = activeLocation === ALL_LABEL || (p.location || UNKNOWN_LOCATION) === activeLocation;
+    return categoryOk && locationOk;
+  });
+  visibleCount = 0; // filters reset to the first batch, per the T4.5 decision
+  renderNextBatch();
+}
+
+function renderNextBatch() {
+  const grid = document.querySelector("[data-archive-grid]");
+  const empty = document.querySelector("[data-archive-empty]");
+  const loadMoreWrap = document.querySelector("[data-archive-load-more-wrap]");
+
+  if (visibleCount === 0) grid.innerHTML = "";
+
+  const nextSlice = filtered.slice(visibleCount, visibleCount + BATCH_SIZE);
+  nextSlice.forEach((photo) => grid.appendChild(photoCard(photo)));
+  visibleCount += nextSlice.length;
+
+  empty.hidden = filtered.length > 0;
+  loadMoreWrap.hidden = visibleCount >= filtered.length;
+
+  observeBlurUp();
+}
+
+function observeBlurUp() {
+  // Only newly-added frames lack this marker class; already-revealed ones
+  // are left alone so re-running this after each batch doesn't re-animate them.
+  const frames = document.querySelectorAll(".photo-frame:not([data-observed])");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-loaded");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" }
+  );
+  frames.forEach((f) => {
+    f.dataset.observed = "true";
+    io.observe(f);
+  });
+}
+
+function wireNavToggle() {
+  const btn = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-site-nav]");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+}
+
+function wireLoadMore() {
+  const btn = document.querySelector("[data-archive-load-more]");
+  if (!btn) return;
+  btn.addEventListener("click", renderNextBatch);
+}
+
+async function init() {
+  wireNavToggle();
+  wireLoadMore();
+  try {
+    const data = await loadPhotos();
+    allItems = allPhotos(data);
+
+    const categories = uniqueValues(allItems, "category", "Uncategorized");
+    renderFilterGroup(
+      "[data-filter-nav-category]",
+      categories,
+      () => activeCategory,
+      (label) => {
+        activeCategory = label;
+        applyFilters();
+      }
+    );
+
+    // Real locations only (excludes the "not known yet" sentinel) -- if
+    // nothing real exists yet, there is nothing useful to filter by, so the
+    // whole location filter group stays hidden rather than showing a single
+    // placeholder chip. Appears automatically once real locations land.
+    const realLocations = uniqueValues(allItems, "location", UNKNOWN_LOCATION).filter(
+      (loc) => loc !== UNKNOWN_LOCATION
+    );
+    const locationMount = document.querySelector("[data-filter-nav-location]");
+    if (realLocations.length > 0) {
+      renderFilterGroup(
+        "[data-filter-nav-location]",
+        realLocations,
+        () => activeLocation,
+        (label) => {
+          activeLocation = label;
+          applyFilters();
+        }
+      );
+    } else if (locationMount) {
+      locationMount.hidden = true;
+    }
+
+    applyFilters();
+  } catch (err) {
+    console.warn(err.message, "— serve this folder over http to see the gallery render.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
