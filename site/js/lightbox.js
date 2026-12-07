@@ -5,15 +5,20 @@
    problem this is meant to avoid).
 
    Sub-task 1 (done): markup + CSS scaffold, mounted hidden.
-   Sub-task 2 (this one): open/close -- Lightbox.open(), .close(),
-   close button, click-outside (backdrop, not the photo), Esc key.
-   Still to come: keyboard prev/next (3), swipe (4), preloading (5),
-   wiring each page's own photo cards to call Lightbox.open() (6),
-   motion (7).
+   Sub-task 2 (done): open/close -- close button, backdrop click,
+   Esc key.
+   Sub-task 3 (this one): the lightbox now holds a photo LIST +
+   current index (not just one photo); prev()/next() step through
+   it with wraparound, wired to the nav buttons and the ←/→ keys.
+   Still to come: swipe (4), preloading (5), wiring each page's own
+   photo cards to call Lightbox.open() (6), motion (7).
 
-   window.Lightbox = { open, close, isOpen } is the public API sub-
-   task 6 (and this sub-task's own test) calls.
+   window.Lightbox = { open, close, isOpen } -- open's signature
+   changed this sub-task: open(photos, index), not open({src,...}).
    ============================================================ */
+
+let currentPhotos = [];
+let currentIndex = -1;
 
 function mountLightbox() {
   const existing = document.querySelector("[data-lightbox]");
@@ -38,12 +43,22 @@ function mountLightbox() {
   return el;
 }
 
-function openLightbox({ src, alt = "", caption = "" } = {}) {
+function renderCurrent() {
   const el = document.querySelector("[data-lightbox]");
-  if (!el || !src) return;
-  el.querySelector("[data-lightbox-img]").src = src;
-  el.querySelector("[data-lightbox-img]").alt = alt;
-  el.querySelector("[data-lightbox-caption]").textContent = caption;
+  const photo = currentPhotos[currentIndex];
+  if (!el || !photo) return;
+  el.querySelector("[data-lightbox-img]").src = photo.src;
+  el.querySelector("[data-lightbox-img]").alt = photo.alt || "";
+  el.querySelector("[data-lightbox-caption]").textContent = photo.caption || "";
+}
+
+/** photos: array of {src, alt, caption}. index: which one to start on. */
+function openLightbox(photos, index = 0) {
+  const el = document.querySelector("[data-lightbox]");
+  if (!el || !Array.isArray(photos) || !photos.length) return;
+  currentPhotos = photos;
+  currentIndex = ((index % photos.length) + photos.length) % photos.length;
+  renderCurrent();
   el.hidden = false;
 }
 
@@ -59,8 +74,22 @@ function isLightboxOpen() {
   return !!el && !el.hidden;
 }
 
-function wireLightboxClose(el) {
+function nextPhoto() {
+  if (!isLightboxOpen() || !currentPhotos.length) return;
+  currentIndex = (currentIndex + 1) % currentPhotos.length;
+  renderCurrent();
+}
+
+function prevPhoto() {
+  if (!isLightboxOpen() || !currentPhotos.length) return;
+  currentIndex = (currentIndex - 1 + currentPhotos.length) % currentPhotos.length;
+  renderCurrent();
+}
+
+function wireLightbox(el) {
   el.querySelector("[data-lightbox-close]").addEventListener("click", closeLightbox);
+  el.querySelector("[data-lightbox-prev]").addEventListener("click", prevPhoto);
+  el.querySelector("[data-lightbox-next]").addEventListener("click", nextPhoto);
 
   // Backdrop click closes; a click that lands on the stage (the photo
   // or caption) must NOT close -- only clicks on the dark surround do.
@@ -69,13 +98,16 @@ function wireLightboxClose(el) {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isLightboxOpen()) closeLightbox();
+    if (!isLightboxOpen()) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowRight") nextPhoto();
+    else if (e.key === "ArrowLeft") prevPhoto();
   });
 }
 
 function initLightbox() {
   const el = mountLightbox();
-  wireLightboxClose(el);
+  wireLightbox(el);
 }
 
 document.addEventListener("DOMContentLoaded", initLightbox);
