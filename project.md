@@ -112,8 +112,8 @@ When starting a task, state which persona is speaking.
 - A short pitch message is ready for Saharear to send to his foreign friends.
 
 ## 12. Status (update after every working session)
-- **Current phase:** Phase 1 data tasks that don't need Saharear are done (T1.1, T1.2, T1.4, T1.6); T1.3/T1.5 need his star pass and stay open, not blocking. Moving into Phase 3 (image pipeline) in parallel — T3.1 confirmed done, T3.2 (resize script) next.
-- **Last updated:** 2026-12-05
+- **Current phase:** Working across Phase 1/3/4 in parallel, doing whatever isn't blocked on Saharear (he is currently unavailable). Done so far: Phase 1 — T1.1, T1.2, T1.3 (CHANGED, see decisions log), T1.4, T1.6 all done; T1.5 open (needs his title/location input). Phase 3 — T3.1–T3.3 done (resize/watermark script built and tested); T3.4 (full production run) is the one hard blocker, waiting on which photos already carry his own baked-in signature. Phase 4 — T4.3 (Selected Works page) done; other Phase 4 pages (Archive T4.5, About, Contact, Aerial) not started. Site is NOT yet deployable/shareable to Saharear as "the real thing" — see the one-line answer below.
+- **Last updated:** 2026-12-07
 - **Decided:**
   - Site name: "Saharear Photography" (spelling corrected 2026-11-22). Language: English.
   - Hosting: Cloudflare Pages, free subdomain — confirmed working (preview at `saharear-photography.contact-tasnimulhasan.workers.dev`; Cloudflare's current UI issues static-upload Pages sites under `workers.dev`, not `pages.dev`, under the "Workers & Pages" unified flow — same free static hosting either way). This preview project is a throwaway for showing Saharear; the real paid-domain production deploy is a later task.
