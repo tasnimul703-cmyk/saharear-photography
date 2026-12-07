@@ -1,9 +1,10 @@
 {
-  "_comment": "T2.5 stage 2: real sample photos (19-photo sample set, 16 currently in the Drive 'Sample Selection' subfolder) replacing the T2.5-stage-1 placeholders. Locations are not yet known from Saharear (see project.md 'Waiting on Saharear') so location is left as 'Location TBD' rather than invented. hasBakedSignature: true means the original export already carries Saharear's own cursive signature baked into the photo; the site's own watermark (js/main.js, text from config) is skipped for those so it never doubles up. mood still only tints the blur-up placeholder before the real image paints in. Real schema (full columns incl. category/date/tier/order) arrives via the Phase 1 Google Sheet export (section 5).",
+  "_comment": "T2.5 stage 2: real sample photos (19-photo sample set, 16 currently in the Drive 'Sample Selection' subfolder) replacing the T2.5-stage-1 placeholders. Locations are not yet known from Saharear (see project.md 'Waiting on Saharear') so location is left as 'Location TBD' rather than invented. hasBakedSignature: true means the original export already carries Saharear's own cursive signature baked into the photo; the site's own watermark (js/main.js, text from config) is skipped for those so it never doubles up. mood still only tints the blur-up placeholder before the real image paints in. category is 'Uncategorized' for all 16 -- these photos predate the T1.3 category-subfolder system and we genuinely don't know which category each belongs to, so left honest rather than guessed; T4.3's Selected Works page filters on this field and real categorized data (86 photos so far) will arrive via site/data/photos-export.json once T3.4 processes them. Real schema (full columns incl. category/date/tier/order) arrives via the Phase 1 Google Sheet export (section 5).",
   "hero": {
     "filename": "images/samples/img-2360.webp",
     "title": "Light, held still",
     "location": "Location TBD",
+    "category": "Uncategorized",
     "mood": "light",
     "hasBakedSignature": true,
     "alt": "A small wooden passenger boat crosses a wide, pale river under an overcast sky, one man holding an umbrella at the bow"
@@ -13,6 +14,7 @@
       "filename": "images/samples/img-2311.webp",
       "title": "Street portrait, market day",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "Two men pause for a portrait on a rainy street, one with his hand on the other's shoulder"
@@ -21,6 +23,7 @@
       "filename": "images/samples/img-2847.webp",
       "title": "By lamplight",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "dark",
       "hasBakedSignature": false,
       "alt": "A young man sits beside an oil lamp at night, the moon visible behind him"
@@ -29,6 +32,7 @@
       "filename": "images/samples/img-2335.webp",
       "title": "Bathing the herd",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "Two men bathe a small herd of water buffalo in a river"
@@ -37,6 +41,7 @@
       "filename": "images/samples/img-20240721-094017.webp",
       "title": "Moonrise over the ruins",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "dark",
       "hasBakedSignature": false,
       "alt": "A full moon rises behind the weathered brick walls of an old ruined building at night"
@@ -45,6 +50,7 @@
       "filename": "images/samples/img-3481.webp",
       "title": "Wildflowers after rain",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": false,
       "alt": "Dew-covered yellow wildflowers rising above a field"
@@ -53,6 +59,7 @@
       "filename": "images/samples/img-3505.webp",
       "title": "Winter fog, morning ride",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "A cyclist rides through dense morning fog on a tree-lined village road"
@@ -61,6 +68,7 @@
       "filename": "images/samples/img-2943.webp",
       "title": "Harvest",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "Three women harvest rice by hand in a paddy field"
@@ -69,6 +77,7 @@
       "filename": "images/samples/img-0265.webp",
       "title": "Water lilies",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": false,
       "alt": "Purple water lilies rising among lily pads after rain"
@@ -77,6 +86,7 @@
       "filename": "images/samples/img-0089.webp",
       "title": "Feeding time",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": false,
       "alt": "A small bird perched on a branch, holding food in its beak"
@@ -85,6 +95,7 @@
       "filename": "images/samples/img-0229.webp",
       "title": "Carrying home",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": false,
       "alt": "Two women in saris walk down a tree-lined road, each carrying a bundle on her head"
@@ -93,6 +104,7 @@
       "filename": "images/samples/img-2133.webp",
       "title": "River crossing",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "A passenger boat crosses a wide river under an overcast sky, near a bridge pillar"
@@ -101,6 +113,7 @@
       "filename": "images/samples/20191101094633-img-1322.webp",
       "title": "Fish market, after dark",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "dark",
       "hasBakedSignature": false,
       "alt": "Vendors sit among fish laid out on ice under hanging lights at a night market"
@@ -109,6 +122,7 @@
       "filename": "images/samples/2016-10-07-14-30-04.webp",
       "title": "Butterfly study",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "dark",
       "hasBakedSignature": true,
       "alt": "A blue pansy butterfly resting on a leaf, shown with a heavy cracked-texture filter"
@@ -117,6 +131,7 @@
       "filename": "images/samples/img-0038.webp",
       "title": "Red-whiskered bulbul",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": true,
       "alt": "A red-whiskered bulbul perched at the top of a shrub",
@@ -126,6 +141,7 @@
       "filename": "images/samples/2016-08-03-15-43-19.webp",
       "title": "Snail on wet stone",
       "location": "Location TBD",
+      "category": "Uncategorized",
       "mood": "light",
       "hasBakedSignature": false,
       "alt": "A garden snail crossing a wet stone surface"

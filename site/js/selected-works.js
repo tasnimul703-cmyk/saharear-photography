@@ -1,0 +1,150 @@
+/* ============================================================
+   selected-works.js — Selected Works page (T4.3)
+   Renders a category filter nav + a grid, both driven entirely
+   from data/photos.json (plus photos-export.json once T3.4 wires
+   it in) -- no category list or filenames hard-coded here, per the
+   "zero lock-in" constraint in project.md section 3. A category
+   simply appears once a photo entry in the data carries it.
+   ============================================================ */
+
+const SITE_NAME = "Saharear Photography";
+const ALL_LABEL = "All";
+
+async function loadPhotos() {
+  const res = await fetch("data/photos.json");
+  if (!res.ok) throw new Error("Could not load data/photos.json");
+  return res.json();
+}
+
+function allPhotos(data) {
+  // hero + featured together are today's full "selected" pool; once
+  // T3.4/T1.3 data lands via photos-export.json this is where it merges in.
+  return [data.hero, ...data.featured].filter(Boolean);
+}
+
+function uniqueCategories(photos) {
+  const seen = new Set();
+  photos.forEach((p) => seen.add(p.category || "Uncategorized"));
+  return Array.from(seen).sort((a, b) => a.localeCompare(b));
+}
+
+function renderFilterNav(categories, onSelect) {
+  const mount = document.querySelector("[data-filter-nav]");
+  const labels = [ALL_LABEL, ...categories];
+
+  labels.forEach((label, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip";
+    btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(i === 0));
+    if (i === 0) btn.classList.add("is-active");
+    btn.addEventListener("click", () => {
+      mount.querySelectorAll(".filter-chip").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+      onSelect(label);
+    });
+    mount.appendChild(btn);
+  });
+}
+
+function photoCard(photo) {
+  const figure = document.createElement("figure");
+  figure.className = "figure works-card";
+  figure.dataset.category = photo.category || "Uncategorized";
+
+  const frame = document.createElement("div");
+  frame.className = "photo-frame works-frame";
+  frame.style.setProperty(
+    "--placeholder-bg",
+    photo.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
+  );
+
+  const img = document.createElement("img");
+  img.src = photo.filename;
+  img.alt = photo.alt || "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  if (photo.focus) img.style.objectPosition = photo.focus;
+  frame.appendChild(img);
+
+  if (!photo.hasBakedSignature) {
+    const mark = document.createElement("span");
+    mark.className = "watermark";
+    mark.textContent = SITE_NAME;
+    mark.setAttribute("aria-hidden", "true");
+    frame.appendChild(mark);
+  }
+
+  figure.appendChild(frame);
+
+  const caption = document.createElement("figcaption");
+  caption.className = "caption";
+  caption.innerHTML = `${photo.title}<br><span class="caption-loc">${photo.location}</span>`;
+  figure.appendChild(caption);
+
+  return figure;
+}
+
+function renderGrid(photos) {
+  const mount = document.querySelector("[data-works-grid]");
+  photos.forEach((photo) => mount.appendChild(photoCard(photo)));
+}
+
+function applyFilter(label) {
+  const empty = document.querySelector("[data-works-empty]");
+  const cards = document.querySelectorAll(".works-card");
+  let visible = 0;
+  cards.forEach((card) => {
+    const match = label === ALL_LABEL || card.dataset.category === label;
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  empty.hidden = visible > 0;
+}
+
+function observeBlurUp() {
+  const frames = document.querySelectorAll(".photo-frame");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-loaded");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" }
+  );
+  frames.forEach((f) => io.observe(f));
+}
+
+function wireNavToggle() {
+  const btn = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-site-nav]");
+  if (!btn || !nav) return;
+  btn.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+}
+
+async function init() {
+  wireNavToggle();
+  try {
+    const data = await loadPhotos();
+    const photos = allPhotos(data);
+    const categories = uniqueCategories(photos);
+    renderFilterNav(categories, applyFilter);
+    renderGrid(photos);
+  } catch (err) {
+    console.warn(err.message, "— serve this folder over http to see the gallery render.");
+  }
+  observeBlurUp();
+}
+
+document.addEventListener("DOMContentLoaded", init);

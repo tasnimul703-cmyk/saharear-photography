@@ -315,3 +315,67 @@ img { display: block; max-width: 100%; }
   color: var(--color-paper-soft);
 }
 .footer-meta a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------
+   Inner pages (no full-bleed hero behind the header) — T4.3.
+   .site-header is `position: absolute` by default so it can float
+   over a hero photo; inner pages have no hero to float over, so
+   this variant makes it a normal dark bar at the top instead.
+--------------------------------------------------------- */
+.site-header--inner {
+  position: static;
+  background: var(--color-bg-dusk);
+}
+
+/* ---------------------------------------------------------
+   Selected Works — category filter chips + grid (T4.3).
+   Filtering is pure CSS [hidden] toggling driven by JS; no
+   category list is hard-coded, it's built from the data.
+--------------------------------------------------------- */
+.works-intro { padding-bottom: var(--space-3); }
+
+.filter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-chip {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  background: var(--color-paper-soft);
+  border: 1px solid var(--color-line-dusk);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+  transition: background var(--motion-base) var(--ease), color var(--motion-base) var(--ease);
+}
+.filter-chip:hover { color: var(--color-ink); }
+.filter-chip.is-active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.works-grid-section { padding-top: var(--space-4); }
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .works-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+}
+
+.works-card[hidden] { display: none; }
+
+.works-frame { aspect-ratio: 4 / 5; }
+
+.works-empty {
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  padding: var(--space-5) 0;
+  text-align: center;
+}
