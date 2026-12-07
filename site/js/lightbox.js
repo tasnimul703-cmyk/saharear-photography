@@ -10,11 +10,15 @@
    Sub-task 3 (done): the lightbox now holds a photo LIST +
    current index (not just one photo); prev()/next() step through
    it with wraparound, wired to the nav buttons and the ←/→ keys.
-   Sub-task 4 (this one): touch swipe on the stage -- left swipe
+   Sub-task 4 (done): touch swipe on the stage -- left swipe
    goes next, right swipe goes prev. A horizontal threshold keeps a
    vertical scroll/tap from being mistaken for a swipe.
-   Still to come: preloading (5), wiring each page's own photo
-   cards to call Lightbox.open() (6), motion (7).
+   Sub-task 5 (this one): preloading -- whenever the current photo
+   changes, the neighbors (prev and next in the list) are fetched
+   into the browser cache with a throwaway Image(), so stepping to
+   them feels instant instead of showing a load flash.
+   Still to come: wiring each page's own photo cards to call
+   Lightbox.open() (6), motion (7).
 
    window.Lightbox = { open, close, isOpen } -- open's signature
    changed this sub-task: open(photos, index), not open({src,...}).
@@ -53,6 +57,22 @@ function renderCurrent() {
   el.querySelector("[data-lightbox-img]").src = photo.src;
   el.querySelector("[data-lightbox-img]").alt = photo.alt || "";
   el.querySelector("[data-lightbox-caption]").textContent = photo.caption || "";
+  preloadNeighbors();
+}
+
+// Keeps references so the Image objects (and their in-flight fetches)
+// aren't garbage-collected before the browser finishes caching them.
+let preloadedImages = [];
+
+function preloadNeighbors() {
+  if (currentPhotos.length < 2) return;
+  const nextIndex = (currentIndex + 1) % currentPhotos.length;
+  const prevIndex = (currentIndex - 1 + currentPhotos.length) % currentPhotos.length;
+  preloadedImages = [nextIndex, prevIndex].map((i) => {
+    const img = new Image();
+    img.src = currentPhotos[i].src;
+    return img;
+  });
 }
 
 /** photos: array of {src, alt, caption}. index: which one to start on. */
