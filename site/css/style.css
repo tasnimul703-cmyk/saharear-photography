@@ -379,3 +379,32 @@ img { display: block; max-width: 100%; }
   padding: var(--space-5) 0;
   text-align: center;
 }
+
+/* ---------------------------------------------------------
+   Archive — two stacked filter groups (category, location) +
+   a "Load more" button (T4.5). Reuses .filter-nav/.filter-chip
+   and .works-grid/.works-card as-is; only what's genuinely new
+   goes here, all from tokens.css.
+--------------------------------------------------------- */
+.works-intro .filter-nav + .filter-nav { margin-top: var(--space-2); }
+
+.btn--outline {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-ink);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: background var(--motion-base) var(--ease), color var(--motion-base) var(--ease);
+}
+.btn--outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.archive-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
