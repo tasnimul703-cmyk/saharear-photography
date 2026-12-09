@@ -509,6 +509,13 @@ img { display: block; max-width: 100%; }
 }
 .archive-load-more[hidden] { display: none; }
 
+/* Home: CTA from the featured section onward to Selected Works (T4.2) */
+.section-link-onward {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
 /* ---------------------------------------------------------
    Lightbox — shared full-photo viewer (T4.4 sub-task 1: scaffold
    only, no open/close/keyboard/swipe/preload behavior yet).
