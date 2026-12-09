@@ -424,6 +424,7 @@ img { display: block; max-width: 100%; }
   justify-content: center;
   margin-top: var(--space-5);
 }
+.archive-load-more[hidden] { display: none; }
 
 /* ---------------------------------------------------------
    Lightbox — shared full-photo viewer (T4.4 sub-task 1: scaffold
