@@ -376,18 +376,35 @@ img { display: block; max-width: 100%; }
 
 .works-grid-section { padding-top: var(--space-4); }
 
+/* Masonry (T-grid.3): Saharear's photos are mostly landscape, so a fixed
+   4:5 portrait slot was cropping nearly every one of them (Design Critic
+   finding, project.md section 10/14). CSS multi-column masonry lets each
+   card keep its own natural ratio -- no JS layout math, fits the site's
+   plain-CSS/no-build philosophy. Vertical gap is margin-bottom on the card
+   itself (column-gap only does the horizontal gap in a columns layout). */
 .works-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
+  column-count: 2;
+  column-gap: var(--space-3);
 }
 @media (min-width: 48rem) {
-  .works-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .works-grid { column-count: 3; column-gap: var(--space-4); }
 }
 
+.works-card {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .works-card { margin-bottom: var(--space-4); }
+}
 .works-card[hidden] { display: none; }
 
-.works-frame { aspect-ratio: 4 / 5; }
+/* aspect-ratio comes from each photo's own width/height (set inline by
+   selected-works.js / archive.js from photos.json); 4:5 is only a fallback
+   for data that hasn't got real dimensions yet. */
+.works-frame { aspect-ratio: var(--frame-ratio, 4 / 5); }
 
 .works-empty {
   color: var(--color-ink-soft);

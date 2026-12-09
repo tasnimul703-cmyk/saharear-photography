@@ -89,6 +89,12 @@ function photoCard(photo, index, lightboxList) {
     "--placeholder-bg",
     photo.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
   );
+  // T-grid.3: masonry card keeps the photo's own ratio instead of a fixed
+  // 4:5 crop; falls back to the CSS default (4:5) if a photo has no
+  // width/height yet (older data, pre T-grid.2).
+  if (photo.width && photo.height) {
+    frame.style.setProperty("--frame-ratio", `${photo.width} / ${photo.height}`);
+  }
 
   const img = document.createElement("img");
   img.src = photo.filename;
