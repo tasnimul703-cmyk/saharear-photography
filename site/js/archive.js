@@ -31,6 +31,15 @@ let visibleCount = 0;   // how many of `filtered` are currently rendered
 let activeCategory = ALL_LABEL;
 let activeLocation = ALL_LABEL;
 
+// T-grid.4 (revised, same reasoning as selected-works.js): shortest-column
+// placement, persisted across "Load more" batches so a new batch continues
+// balancing into the same columns rather than restarting them.
+let cols = [];
+let colHeights = [];
+function columnCount() {
+  return window.matchMedia("(min-width: 48rem)").matches ? 3 : 2;
+}
+
 async function loadPhotos() {
   const res = await fetch("data/photos.json");
   if (!res.ok) throw new Error("Could not load data/photos.json");
@@ -161,12 +170,27 @@ function renderNextBatch() {
   const empty = document.querySelector("[data-archive-empty]");
   const loadMoreWrap = document.querySelector("[data-archive-load-more-wrap]");
 
-  if (visibleCount === 0) grid.innerHTML = "";
+  if (visibleCount === 0) {
+    grid.innerHTML = "";
+    const count = columnCount();
+    cols = [];
+    colHeights = new Array(count).fill(0);
+    for (let i = 0; i < count; i++) {
+      const col = document.createElement("div");
+      col.className = "works-col";
+      grid.appendChild(col);
+      cols.push(col);
+    }
+  }
 
   const startIndex = visibleCount;
   const nextSlice = filtered.slice(visibleCount, visibleCount + BATCH_SIZE);
   const lightboxList = buildLightboxList(filtered);
-  nextSlice.forEach((photo, i) => grid.appendChild(photoCard(photo, startIndex + i, lightboxList)));
+  nextSlice.forEach((photo, i) => {
+    const shortest = colHeights.indexOf(Math.min(...colHeights));
+    cols[shortest].appendChild(photoCard(photo, startIndex + i, lightboxList));
+    colHeights[shortest] += photo.width && photo.height ? photo.height / photo.width : 1.25;
+  });
   visibleCount += nextSlice.length;
 
   empty.hidden = filtered.length > 0;

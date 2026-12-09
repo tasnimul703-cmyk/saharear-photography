@@ -123,10 +123,33 @@ function photoCard(photo, index, lightboxList) {
   return figure;
 }
 
+// T-grid.3 (revised): shortest-column placement instead of CSS columns --
+// avoids the blank-gap artifact CSS multi-column masonry produced. Column
+// width is equal (flex: 1 1 0 in CSS) so each photo's intrinsic h/w ratio
+// is a valid stand-in for its rendered height when comparing columns.
+function columnCount() {
+  return window.matchMedia("(min-width: 48rem)").matches ? 3 : 2;
+}
+
 function renderGrid(photos) {
   const mount = document.querySelector("[data-works-grid]");
+  mount.innerHTML = "";
+  const count = columnCount();
+  const cols = [];
+  const heights = new Array(count).fill(0);
+  for (let i = 0; i < count; i++) {
+    const col = document.createElement("div");
+    col.className = "works-col";
+    mount.appendChild(col);
+    cols.push(col);
+  }
+
   const lightboxList = buildLightboxList(photos);
-  photos.forEach((photo, index) => mount.appendChild(photoCard(photo, index, lightboxList)));
+  photos.forEach((photo, index) => {
+    const shortest = heights.indexOf(Math.min(...heights));
+    cols[shortest].appendChild(photoCard(photo, index, lightboxList));
+    heights[shortest] += photo.width && photo.height ? photo.height / photo.width : 1.25;
+  });
 }
 
 function applyFilter(label) {
