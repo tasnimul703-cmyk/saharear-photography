@@ -331,6 +331,19 @@ img { display: block; max-width: 100%; }
 }
 .contact-social a { text-decoration: underline; text-underline-offset: 3px; }
 
+.about-wrap {
+  max-width: 38rem;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-6);
+}
+
+.about-bio {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
 /* ---------------------------------------------------------
    Footer — credit + CTA, quiet, not a corporate-template bar
 --------------------------------------------------------- */

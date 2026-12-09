@@ -1,5 +1,5 @@
 /* ============================================================
-   contact.js — Saharear Photography
+   nav.js — Saharear Photography
    Nothing to render here (no photos.json dependency) -- just the
    same mobile nav toggle every other page wires on its own. Kept
    as its own small file rather than loading main.js, which also
