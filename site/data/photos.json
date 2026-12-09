@@ -2,6 +2,8 @@
   "_comment": "T2.5 stage 2: real sample photos (19-photo sample set, 16 currently in the Drive 'Sample Selection' subfolder) replacing the T2.5-stage-1 placeholders. Locations are not yet known from Saharear (see project.md 'Waiting on Saharear') so location is left as 'Location TBD' rather than invented. hasBakedSignature: true means the original export already carries Saharear's own cursive signature baked into the photo; the site's own watermark (js/main.js, text from config) is skipped for those so it never doubles up. mood still only tints the blur-up placeholder before the real image paints in. category is 'Uncategorized' for all 16 -- these photos predate the T1.3 category-subfolder system and we genuinely don't know which category each belongs to, so left honest rather than guessed; T4.3's Selected Works page filters on this field and real categorized data (86 photos so far) will arrive via site/data/photos-export.json once T3.4 processes them. Real schema (full columns incl. category/date/tier/order) arrives via the Phase 1 Google Sheet export (section 5).",
   "hero": {
     "filename": "images/samples/img-2360.webp",
+    "width": 1600,
+    "height": 770,
     "title": "Light, held still",
     "location": "Location TBD",
     "category": "Uncategorized",
@@ -12,6 +14,8 @@
   "featured": [
     {
       "filename": "images/samples/img-2311.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "Street portrait, market day",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -21,6 +25,8 @@
     },
     {
       "filename": "images/samples/img-2847.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "By lamplight",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -30,6 +36,8 @@
     },
     {
       "filename": "images/samples/img-2335.webp",
+      "width": 1600,
+      "height": 896,
       "title": "Bathing the herd",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -39,6 +47,8 @@
     },
     {
       "filename": "images/samples/img-20240721-094017.webp",
+      "width": 1600,
+      "height": 1205,
       "title": "Moonrise over the ruins",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -48,6 +58,8 @@
     },
     {
       "filename": "images/samples/img-3481.webp",
+      "width": 1600,
+      "height": 1066,
       "title": "Wildflowers after rain",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -57,6 +69,8 @@
     },
     {
       "filename": "images/samples/img-3505.webp",
+      "width": 1600,
+      "height": 1066,
       "title": "Winter fog, morning ride",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -66,6 +80,8 @@
     },
     {
       "filename": "images/samples/img-2943.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "Harvest",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -75,6 +91,8 @@
     },
     {
       "filename": "images/samples/img-0265.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "Water lilies",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -84,6 +102,8 @@
     },
     {
       "filename": "images/samples/img-0089.webp",
+      "width": 1320,
+      "height": 880,
       "title": "Feeding time",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -93,6 +113,8 @@
     },
     {
       "filename": "images/samples/img-0229.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "Carrying home",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -102,6 +124,8 @@
     },
     {
       "filename": "images/samples/img-2133.webp",
+      "width": 1600,
+      "height": 1047,
       "title": "River crossing",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -111,6 +135,8 @@
     },
     {
       "filename": "images/samples/20191101094633-img-1322.webp",
+      "width": 1600,
+      "height": 1067,
       "title": "Fish market, after dark",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -120,6 +146,8 @@
     },
     {
       "filename": "images/samples/2016-10-07-14-30-04.webp",
+      "width": 1464,
+      "height": 1346,
       "title": "Butterfly study",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -129,6 +157,8 @@
     },
     {
       "filename": "images/samples/img-0038.webp",
+      "width": 923,
+      "height": 615,
       "title": "Red-whiskered bulbul",
       "location": "Location TBD",
       "category": "Uncategorized",
@@ -139,6 +169,8 @@
     },
     {
       "filename": "images/samples/2016-08-03-15-43-19.webp",
+      "width": 1600,
+      "height": 1065,
       "title": "Snail on wet stone",
       "location": "Location TBD",
       "category": "Uncategorized",
