@@ -113,6 +113,11 @@ function photoCard(photo, index, lightboxList) {
     "--placeholder-bg",
     photo.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
   );
+  // T-grid.4: same masonry ratio as Selected Works (T-grid.3) -- shares
+  // the .works-frame CSS, so only the JS side needs repeating here.
+  if (photo.width && photo.height) {
+    frame.style.setProperty("--frame-ratio", `${photo.width} / ${photo.height}`);
+  }
 
   const img = document.createElement("img");
   img.src = photo.filename;
