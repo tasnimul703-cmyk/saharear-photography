@@ -77,7 +77,33 @@ function renderFilterGroup(mountSelector, values, getActive, onSelect) {
   });
 }
 
-function photoCard(photo) {
+// T4.4 sub-task 6: lightbox steps through `filtered` (today's category +
+// location selection), not the whole library -- matches what's on screen.
+function buildLightboxList(photos) {
+  return photos.map((p) => ({
+    src: p.filename,
+    alt: p.alt || "",
+    caption: p.location ? `${p.title} — ${p.location}` : p.title,
+  }));
+}
+
+function wireLightboxOpen(frame, lightboxList, index) {
+  if (!window.Lightbox) return;
+  frame.style.cursor = "pointer";
+  frame.setAttribute("tabindex", "0");
+  frame.setAttribute("role", "button");
+  frame.setAttribute("aria-label", "View larger");
+  const open = () => window.Lightbox.open(lightboxList, index);
+  frame.addEventListener("click", open);
+  frame.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open();
+    }
+  });
+}
+
+function photoCard(photo, index, lightboxList) {
   const figure = document.createElement("figure");
   figure.className = "figure works-card";
 
@@ -105,6 +131,7 @@ function photoCard(photo) {
   }
 
   figure.appendChild(frame);
+  wireLightboxOpen(frame, lightboxList, index);
 
   const caption = document.createElement("figcaption");
   caption.className = "caption";
@@ -131,8 +158,10 @@ function renderNextBatch() {
 
   if (visibleCount === 0) grid.innerHTML = "";
 
+  const startIndex = visibleCount;
   const nextSlice = filtered.slice(visibleCount, visibleCount + BATCH_SIZE);
-  nextSlice.forEach((photo) => grid.appendChild(photoCard(photo)));
+  const lightboxList = buildLightboxList(filtered);
+  nextSlice.forEach((photo, i) => grid.appendChild(photoCard(photo, startIndex + i, lightboxList)));
   visibleCount += nextSlice.length;
 
   empty.hidden = filtered.length > 0;

@@ -27,6 +27,32 @@ async function loadPhotos() {
   return res.json();
 }
 
+// T4.4 sub-task 6: hero + featured, in render order, is the set the
+// lightbox steps through on this page (hero is index 0).
+function buildLightboxList(data) {
+  return [data.hero, ...data.featured].filter(Boolean).map((p) => ({
+    src: p.filename,
+    alt: p.alt || "",
+    caption: p.location ? `${p.title} — ${p.location}` : p.title,
+  }));
+}
+
+function wireLightboxOpen(frame, lightboxList, index) {
+  if (!window.Lightbox) return;
+  frame.style.cursor = "pointer";
+  frame.setAttribute("tabindex", "0");
+  frame.setAttribute("role", "button");
+  frame.setAttribute("aria-label", "View larger");
+  const open = () => window.Lightbox.open(lightboxList, index);
+  frame.addEventListener("click", open);
+  frame.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open();
+    }
+  });
+}
+
 function photoFrame(photo, extraClass) {
   const frame = document.createElement("div");
   frame.className = `photo-frame ${extraClass || ""}`;
@@ -62,7 +88,7 @@ function photoFrame(photo, extraClass) {
   return frame;
 }
 
-function renderHero(hero) {
+function renderHero(hero, lightboxList) {
   // The frame element already exists in index.html with fixed height
   // (see hero-frame CSS) so layout never collapses if this fails.
   const frame = document.querySelector("[data-hero-frame]");
@@ -86,19 +112,24 @@ function renderHero(hero) {
     mark.setAttribute("aria-hidden", "true");
     frame.appendChild(mark);
   }
+
+  if (lightboxList) wireLightboxOpen(frame, lightboxList, 0);
 }
 
-function renderFeatured(list) {
+function renderFeatured(list, lightboxList) {
   const mount = document.querySelector("[data-featured]");
   for (let i = 0; i < list.length; i += 2) {
     const pairData = list.slice(i, i + 2);
     const pair = document.createElement("div");
     pair.className = "pair" + (i % 4 === 2 ? " pair--reverse" : "");
 
-    pairData.forEach((photo) => {
+    pairData.forEach((photo, j) => {
       const figure = document.createElement("figure");
       figure.className = "figure";
-      figure.appendChild(photoFrame(photo));
+      const frame = photoFrame(photo);
+      figure.appendChild(frame);
+      // Hero occupies index 0 of lightboxList, so featured photo i+j sits at i+j+1.
+      if (lightboxList) wireLightboxOpen(frame, lightboxList, i + j + 1);
 
       const caption = document.createElement("figcaption");
       caption.className = "caption";
@@ -143,8 +174,9 @@ async function init() {
   wireNavToggle();
   try {
     const data = await loadPhotos();
-    renderHero(data.hero);
-    renderFeatured(data.featured);
+    const lightboxList = buildLightboxList(data);
+    renderHero(data.hero, lightboxList);
+    renderFeatured(data.featured, lightboxList);
   } catch (err) {
     // If opened directly as a file:// URL, fetch() is blocked by the
     // browser. Serve it instead, e.g.: python3 -m http.server

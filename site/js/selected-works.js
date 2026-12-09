@@ -22,6 +22,32 @@ function allPhotos(data) {
   return [data.hero, ...data.featured].filter(Boolean);
 }
 
+// T4.4 sub-task 6: the lightbox steps through the full (unfiltered) photo
+// set in grid order, regardless of which category chip is active.
+function buildLightboxList(photos) {
+  return photos.map((p) => ({
+    src: p.filename,
+    alt: p.alt || "",
+    caption: p.location ? `${p.title} — ${p.location}` : p.title,
+  }));
+}
+
+function wireLightboxOpen(frame, lightboxList, index) {
+  if (!window.Lightbox) return;
+  frame.style.cursor = "pointer";
+  frame.setAttribute("tabindex", "0");
+  frame.setAttribute("role", "button");
+  frame.setAttribute("aria-label", "View larger");
+  const open = () => window.Lightbox.open(lightboxList, index);
+  frame.addEventListener("click", open);
+  frame.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open();
+    }
+  });
+}
+
 function uniqueCategories(photos) {
   const seen = new Set();
   photos.forEach((p) => seen.add(p.category || "Uncategorized"));
@@ -52,7 +78,7 @@ function renderFilterNav(categories, onSelect) {
   });
 }
 
-function photoCard(photo) {
+function photoCard(photo, index, lightboxList) {
   const figure = document.createElement("figure");
   figure.className = "figure works-card";
   figure.dataset.category = photo.category || "Uncategorized";
@@ -81,6 +107,7 @@ function photoCard(photo) {
   }
 
   figure.appendChild(frame);
+  wireLightboxOpen(frame, lightboxList, index);
 
   const caption = document.createElement("figcaption");
   caption.className = "caption";
@@ -92,7 +119,8 @@ function photoCard(photo) {
 
 function renderGrid(photos) {
   const mount = document.querySelector("[data-works-grid]");
-  photos.forEach((photo) => mount.appendChild(photoCard(photo)));
+  const lightboxList = buildLightboxList(photos);
+  photos.forEach((photo, index) => mount.appendChild(photoCard(photo, index, lightboxList)));
 }
 
 function applyFilter(label) {
