@@ -442,8 +442,22 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: center;
   background: rgba(24, 21, 15, 0.96);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--motion-base) var(--ease), visibility 0s linear 0s;
 }
-.lightbox[hidden] { display: none; }
+/* [hidden] normally forces display:none, which can't transition -- override
+   it so the element stays in the flow (display:flex) while opacity/
+   visibility do the actual fade. visibility is delayed on the way out so
+   it only leaves the accessibility tree once fully faded, and restored
+   instantly on the way in. */
+.lightbox[hidden] {
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--motion-base) var(--ease), visibility 0s linear var(--motion-base);
+}
 
 .lightbox-stage {
   position: relative;

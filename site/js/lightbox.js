@@ -89,7 +89,15 @@ function closeLightbox() {
   const el = document.querySelector("[data-lightbox]");
   if (!el || el.hidden) return;
   el.hidden = true;
-  el.querySelector("[data-lightbox-img]").src = ""; // avoid a stale-image flash next open
+  // Clear the image only once the CSS fade-out actually finishes (sub-task
+  // 7's opacity transition) -- clearing it immediately would blank the
+  // photo mid-fade instead of fading the photo itself out.
+  const onFadeOut = (e) => {
+    if (e.target !== el || e.propertyName !== "opacity") return;
+    el.querySelector("[data-lightbox-img]").src = "";
+    el.removeEventListener("transitionend", onFadeOut);
+  };
+  el.addEventListener("transitionend", onFadeOut);
 }
 
 function isLightboxOpen() {
