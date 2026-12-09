@@ -296,6 +296,42 @@ img { display: block; max-width: 100%; }
 .caption-loc { color: var(--color-ink-soft); }
 
 /* ---------------------------------------------------------
+   Contact page — just an address and a couple of links,
+   same restraint as everywhere else, no form-chrome
+--------------------------------------------------------- */
+.contact-wrap {
+  max-width: 32rem;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-7);
+  text-align: center;
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  text-decoration: none;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 4px;
+}
+
+.contact-note {
+  margin-top: var(--space-2);
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.contact-social {
+  margin-top: var(--space-5);
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  font-size: var(--text-sm);
+}
+.contact-social a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------
    Footer — credit + CTA, quiet, not a corporate-template bar
 --------------------------------------------------------- */
 .site-footer {
