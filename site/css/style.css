@@ -249,6 +249,8 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .photo-frame img,
   .photo-frame .placeholder-label { transition: none; filter: none; transform: none; opacity: 1; }
+  .lightbox,
+  .lightbox[hidden] { transition: none; }
 }
 
 .placeholder-label {
