@@ -25,7 +25,8 @@ exactly (1 yes / 6 no), high confidence in this method.
 - no signature (6): IMG_20161108_084811_20161110173022975.jpg, IMG_20170809_103406_504.JPG, IMG_20171223_122456.jpg, IMG_20180115_163733.jpg, IMG_20180209_082247.jpg, IMG_20190113_115113.jpg
 - HAS signature: remaining 11 files (full folder listing not yet pulled — derive at script-run time via Drive folder listing minus the above)
 
-## Sample Selection (0/16 done) — table says 11 yes / 5 no
-(pending)
+## Sample Selection — SKIPPED, confirmed by Saharear 2026-12-17: these 16 photos are not going on the final site, excluded from T3.4 entirely (not part of the 86-photo categorized set)
 
 ## Nature — 0 photos, skip
+
+## STATUS: baked-signature check COMPLETE for all 5 real categories (86 photos total: 7+16+24+22+17). Ready for the actual full resize_photos.py run.
