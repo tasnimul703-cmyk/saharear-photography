@@ -27,8 +27,11 @@ function allPhotos(data) {
   });
 }
 
-// T4.4 sub-task 6: the lightbox steps through the full (unfiltered) photo
-// set in grid order, regardless of which category chip is active.
+// 2026-12-18 DECISION CHANGE: the lightbox used to always step through the
+// full unfiltered photo set (old T4.4 sub-task 6 choice), even with a
+// category filter active. Now it's built from whatever list is currently
+// rendered (see renderGrid/filterPhotos below), so it matches the active
+// filter the same way Archive's lightbox already does.
 function buildLightboxList(photos) {
   return photos.map((p) => ({
     src: p.filename,
@@ -86,7 +89,6 @@ function renderFilterNav(categories, onSelect) {
 function photoCard(photo, index, lightboxList) {
   const figure = document.createElement("figure");
   figure.className = "figure works-card";
-  figure.dataset.category = photo.category || "Uncategorized";
 
   const frame = document.createElement("div");
   frame.className = "photo-frame works-frame";
@@ -128,9 +130,22 @@ function columnCount() {
   return window.matchMedia("(min-width: 48rem)").matches ? 3 : 2;
 }
 
+function filterPhotos(photos, label) {
+  if (label === ALL_LABEL) return photos;
+  return photos.filter((p) => (p.category || "Uncategorized") === label);
+}
+
+// Rebuilds the grid from scratch for whichever photo list is passed in
+// (full pool, or one category's subset) -- this is also what fixes the
+// lightbox filter-scope: buildLightboxList() below always reflects exactly
+// what's on screen right now, same pattern as archive.js.
 function renderGrid(photos) {
   const mount = document.querySelector("[data-works-grid]");
   mount.innerHTML = "";
+  const empty = document.querySelector("[data-works-empty]");
+  empty.hidden = photos.length > 0;
+  if (photos.length === 0) return;
+
   const count = columnCount();
   const cols = [];
   const heights = new Array(count).fill(0);
@@ -147,18 +162,7 @@ function renderGrid(photos) {
     cols[shortest].appendChild(photoCard(photo, index, lightboxList));
     heights[shortest] += photo.width && photo.height ? photo.height / photo.width : 1.25;
   });
-}
-
-function applyFilter(label) {
-  const empty = document.querySelector("[data-works-empty]");
-  const cards = document.querySelectorAll(".works-card");
-  let visible = 0;
-  cards.forEach((card) => {
-    const match = label === ALL_LABEL || card.dataset.category === label;
-    card.hidden = !match;
-    if (match) visible++;
-  });
-  empty.hidden = visible > 0;
+  observeBlurUp();
 }
 
 function observeBlurUp() {
@@ -194,12 +198,11 @@ async function init() {
     const data = await loadPhotos();
     const photos = allPhotos(data);
     const categories = uniqueCategories(photos);
-    renderFilterNav(categories, applyFilter);
+    renderFilterNav(categories, (label) => renderGrid(filterPhotos(photos, label)));
     renderGrid(photos);
   } catch (err) {
     console.warn(err.message, "— serve this folder over http to see the gallery render.");
   }
-  observeBlurUp();
 }
 
 document.addEventListener("DOMContentLoaded", init);
