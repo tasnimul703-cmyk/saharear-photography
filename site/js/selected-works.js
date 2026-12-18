@@ -17,9 +17,15 @@ async function loadPhotos() {
 }
 
 function allPhotos(data) {
-  // hero + featured together are today's full "selected" pool; once
-  // T3.4/T1.3 data lands via photos-export.json this is where it merges in.
-  return [data.hero, ...data.featured].filter(Boolean);
+  // hero + featured together are today's full "selected" pool. hero is
+  // now always featured[0] (T3.4), so de-dupe by filename -- avoids
+  // showing the same photo twice in the grid.
+  const seen = new Set();
+  return [data.hero, ...data.featured].filter(Boolean).filter((p) => {
+    if (seen.has(p.filename)) return false;
+    seen.add(p.filename);
+    return true;
+  });
 }
 
 // T4.4 sub-task 6: the lightbox steps through the full (unfiltered) photo

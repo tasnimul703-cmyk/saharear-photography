@@ -30,7 +30,15 @@ async function loadPhotos() {
 // T4.4 sub-task 6: hero + featured, in render order, is the set the
 // lightbox steps through on this page (hero is index 0).
 function buildLightboxList(data) {
-  return [data.hero, ...data.featured].filter(Boolean).map((p) => ({
+  // hero is now always featured[0] (T3.4), so de-dupe by filename -- avoids
+  // showing the same photo twice when hero and featured overlap.
+  const seen = new Set();
+  const pool = [data.hero, ...data.featured].filter(Boolean).filter((p) => {
+    if (seen.has(p.filename)) return false;
+    seen.add(p.filename);
+    return true;
+  });
+  return pool.map((p) => ({
     src: p.filename,
     alt: p.alt || "",
     caption: p.location ? `${p.title} — ${p.location}` : p.title,

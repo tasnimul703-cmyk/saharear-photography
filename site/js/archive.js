@@ -47,10 +47,14 @@ async function loadPhotos() {
 }
 
 function allPhotos(data) {
-  // Same pool selected-works.js uses today (hero + featured). The Archive
-  // page is meant to show the full library; once T3.4/T1.3's processed
-  // output is wired into the data, it joins this same array automatically.
-  return [data.hero, ...data.featured].filter(Boolean);
+  // Same pool selected-works.js uses (hero + featured), de-duped by
+  // filename since hero is now always featured[0] (T3.4).
+  const seen = new Set();
+  return [data.hero, ...data.featured].filter(Boolean).filter((p) => {
+    if (seen.has(p.filename)) return false;
+    seen.add(p.filename);
+    return true;
+  });
 }
 
 function uniqueValues(photos, field, fallback) {
