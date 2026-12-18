@@ -7,7 +7,6 @@
    simply appears once a photo entry in the data carries it.
    ============================================================ */
 
-const SITE_NAME = "Saharear Photography";
 const ALL_LABEL = "All";
 
 async function loadPhotos() {
@@ -109,14 +108,6 @@ function photoCard(photo, index, lightboxList) {
   img.decoding = "async";
   if (photo.focus) img.style.objectPosition = photo.focus;
   frame.appendChild(img);
-
-  if (!photo.hasBakedSignature) {
-    const mark = document.createElement("span");
-    mark.className = "watermark";
-    mark.textContent = SITE_NAME;
-    mark.setAttribute("aria-hidden", "true");
-    frame.appendChild(mark);
-  }
 
   figure.appendChild(frame);
   wireLightboxOpen(frame, lightboxList, index);

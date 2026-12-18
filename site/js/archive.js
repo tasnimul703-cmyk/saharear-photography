@@ -15,7 +15,6 @@
    micro-task, per the T4.5 decision note in project.md.
    ============================================================ */
 
-const SITE_NAME = "Saharear Photography";
 const ALL_LABEL = "All";
 const BATCH_SIZE = 24;
 
@@ -139,14 +138,6 @@ function photoCard(photo, index, lightboxList) {
   img.decoding = "async";
   if (photo.focus) img.style.objectPosition = photo.focus;
   frame.appendChild(img);
-
-  if (!photo.hasBakedSignature) {
-    const mark = document.createElement("span");
-    mark.className = "watermark";
-    mark.textContent = SITE_NAME;
-    mark.setAttribute("aria-hidden", "true");
-    frame.appendChild(mark);
-  }
 
   figure.appendChild(frame);
   wireLightboxOpen(frame, lightboxList, index);

@@ -6,20 +6,20 @@
 
    T2.5 stage 2: real sample photos replace the stage-1 placeholder
    blocks. Each photo is now a real <img>, lazy-loaded, with the
-   same blur-up reveal as before. A watermark test is included:
-   SITE_NAME below is read from one place (swap it to re-brand a
-   clone for another client), and it is only overlaid on photos
-   whose photos.json entry says hasBakedSignature: false — many of
-   Saharear's own exports already carry his own cursive signature,
-   so we never stack a second mark on top of it.
+   same blur-up reveal as before.
+
+   2026-12-18 double-watermark fix: the CSS overlay watermark that
+   used to live here (driven by hasBakedSignature) is removed.
+   resize_photos.py already bakes a pixel watermark into every photo
+   whose signature list doesn't cover it, so the overlay was stacking
+   a second mark on top in grid cards. The pixel watermark is now the
+   single source — nothing here decides whether a mark shows.
 
    Still placeholder/mockup-grade: no responsive srcset/sizes yet
    (one 1600px-wide WebP per photo) and no real pagination/
    virtualization — that is Phase 3/4 work (project.md T3.x/T4.5),
    not this stage.
    ============================================================ */
-
-const SITE_NAME = "Saharear Photography";
 
 async function loadPhotos() {
   const res = await fetch("data/photos.json");
@@ -85,14 +85,6 @@ function photoFrame(photo, extraClass) {
   if (photo.focus) img.style.objectPosition = photo.focus;
   frame.appendChild(img);
 
-  if (!photo.hasBakedSignature) {
-    const mark = document.createElement("span");
-    mark.className = "watermark";
-    mark.textContent = SITE_NAME;
-    mark.setAttribute("aria-hidden", "true");
-    frame.appendChild(mark);
-  }
-
   return frame;
 }
 
@@ -112,14 +104,6 @@ function renderHero(hero, lightboxList) {
   img.decoding = "async";
   if (hero.focus) img.style.objectPosition = hero.focus;
   frame.appendChild(img);
-
-  if (!hero.hasBakedSignature) {
-    const mark = document.createElement("span");
-    mark.className = "watermark";
-    mark.textContent = SITE_NAME;
-    mark.setAttribute("aria-hidden", "true");
-    frame.appendChild(mark);
-  }
 
   if (lightboxList) wireLightboxOpen(frame, lightboxList, 0);
 }
