@@ -88,24 +88,90 @@ function photoFrame(photo, extraClass) {
   return frame;
 }
 
-function renderHero(hero, lightboxList) {
+// T4.12: hero slideshow. `hero` is always slide 0 and loads first; the other
+// slides (data.heroSlides = list of filenames, resolved against hero+featured)
+// are only requested after slide 0 has loaded, so the first paint is unchanged.
+// Max 5 slides. Reduced-motion or a single slide = static hero, no timer.
+const HERO_SLIDE_MS = 6000;
+const HERO_MAX_SLIDES = 5;
+
+function resolveHeroSlides(data) {
+  const pool = [data.hero, ...(data.featured || [])].filter(Boolean);
+  const out = [data.hero];
+  (data.heroSlides || []).forEach((fn) => {
+    const hit = pool.find((p) => p.filename === fn);
+    if (hit && !out.includes(hit)) out.push(hit);
+  });
+  return out.slice(0, HERO_MAX_SLIDES);
+}
+
+function makeSlideImg(photo, active) {
+  const img = document.createElement("img");
+  img.className = "hero-slide" + (active ? " is-active" : "");
+  img.src = photo.filename;
+  img.alt = active ? photo.alt || "" : "";
+  img.decoding = "async";
+  if (!active) img.setAttribute("aria-hidden", "true");
+  if (photo.focus) img.style.objectPosition = photo.focus;
+  return img;
+}
+
+function renderHero(slides, lightboxList) {
   // The frame element already exists in index.html with fixed height
   // (see hero-frame CSS) so layout never collapses if this fails.
   const frame = document.querySelector("[data-hero-frame]");
+  const hero = slides[0];
   frame.style.setProperty(
     "--placeholder-bg",
     hero.mood === "dark" ? "var(--color-bg-dusk)" : "var(--color-paper-soft)"
   );
   frame.innerHTML = "";
 
-  const img = document.createElement("img");
-  img.src = hero.filename;
-  img.alt = hero.alt || "";
-  img.decoding = "async";
-  if (hero.focus) img.style.objectPosition = hero.focus;
-  frame.appendChild(img);
+  const first = makeSlideImg(hero, true);
+  frame.appendChild(first);
 
-  if (lightboxList) wireLightboxOpen(frame, lightboxList, 0);
+  let current = 0;
+  const imgs = [first];
+
+  if (lightboxList && window.Lightbox) {
+    // Click opens the lightbox on whichever slide is showing right now.
+    frame.style.cursor = "pointer";
+    frame.setAttribute("tabindex", "0");
+    frame.setAttribute("role", "button");
+    frame.setAttribute("aria-label", "View larger");
+    const open = () => {
+      const i = lightboxList.findIndex((l) => l.src === slides[current].filename);
+      window.Lightbox.open(lightboxList, i < 0 ? 0 : i);
+    };
+    frame.addEventListener("click", open);
+    frame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (slides.length < 2 || reduce) return;
+
+  const startSlideshow = () => {
+    slides.slice(1).forEach((p) => {
+      const img = makeSlideImg(p, false);
+      frame.appendChild(img);
+      imgs.push(img);
+    });
+    setInterval(() => {
+      if (document.hidden) return;
+      imgs[current].classList.remove("is-active");
+      imgs[current].setAttribute("aria-hidden", "true");
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add("is-active");
+      imgs[current].removeAttribute("aria-hidden");
+    }, HERO_SLIDE_MS);
+  };
+  if (first.complete) startSlideshow();
+  else first.addEventListener("load", startSlideshow, { once: true });
 }
 
 function renderFeatured(list, lightboxList) {
@@ -167,7 +233,7 @@ async function init() {
   try {
     const data = await loadPhotos();
     const lightboxList = buildLightboxList(data);
-    renderHero(data.hero, lightboxList);
+    renderHero(resolveHeroSlides(data), lightboxList);
     renderFeatured(data.featured, lightboxList);
   } catch (err) {
     // If opened directly as a file:// URL, fetch() is blocked by the
