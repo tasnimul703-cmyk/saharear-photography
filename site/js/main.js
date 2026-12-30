@@ -92,7 +92,8 @@ function photoFrame(photo, extraClass) {
 // slides (data.heroSlides = list of filenames, resolved against hero+featured)
 // are only requested after slide 0 has loaded, so the first paint is unchanged.
 // Max 5 slides. Reduced-motion or a single slide = static hero, no timer.
-const HERO_SLIDE_MS = 6000;
+const HERO_SLIDE_MS = 2000; // Tasnimul's choice 2026-12-30 (was 6000)
+const HERO_SWIPE_PX = 40;
 const HERO_MAX_SLIDES = 5;
 
 function resolveHeroSlides(data) {
@@ -161,14 +162,44 @@ function renderHero(slides, lightboxList) {
       frame.appendChild(img);
       imgs.push(img);
     });
-    setInterval(() => {
-      if (document.hidden) return;
+    let timer = null;
+    let swiped = false;
+    const show = (n) => {
+      const next = imgs[n];
+      if (!next.complete) return false; // never fade to a half-loaded slide
       imgs[current].classList.remove("is-active");
       imgs[current].setAttribute("aria-hidden", "true");
-      current = (current + 1) % imgs.length;
-      imgs[current].classList.add("is-active");
-      imgs[current].removeAttribute("aria-hidden");
-    }, HERO_SLIDE_MS);
+      current = n;
+      next.classList.add("is-active");
+      next.removeAttribute("aria-hidden");
+      return true;
+    };
+    const start = () => {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!document.hidden) show((current + 1) % imgs.length);
+      }, HERO_SLIDE_MS);
+    };
+    start();
+
+    // Swipe left = next, right = prev (horizontal only, so page scroll is untouched).
+    let x0 = 0, y0 = 0;
+    frame.addEventListener("touchstart", (e) => {
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+      swiped = false;
+    }, { passive: true });
+    frame.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) < HERO_SWIPE_PX || Math.abs(dx) < Math.abs(dy)) return;
+      swiped = true; // stops the click that follows from opening the lightbox
+      show((current + (dx < 0 ? 1 : imgs.length - 1)) % imgs.length);
+      start(); // restart the timer so the new slide gets its full time
+    }, { passive: true });
+    frame.addEventListener("click", (e) => {
+      if (swiped) { e.stopImmediatePropagation(); swiped = false; }
+    }, true);
   };
   if (first.complete) startSlideshow();
   else first.addEventListener("load", startSlideshow, { once: true });

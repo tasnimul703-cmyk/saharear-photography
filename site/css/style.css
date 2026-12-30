@@ -271,7 +271,8 @@ img { display: block; max-width: 100%; }
 /* T4.12: hero slideshow. Slides stack in the frame; only .is-active is
    visible. Slow crossfade is the one allowed exception to "one motion
    signature" (hero only). Specificity beats the blur-up opacity rule. */
-.photo-frame.is-loaded img.hero-slide { opacity: 0; transition: opacity 1.6s ease-in-out, filter var(--motion-slow) var(--ease), transform var(--motion-slow) var(--ease); }
+.hero-frame { touch-action: pan-y; }
+.photo-frame.is-loaded img.hero-slide { opacity: 0; transition: opacity 0.8s ease-in-out, filter var(--motion-slow) var(--ease), transform var(--motion-slow) var(--ease); }
 .photo-frame.is-loaded img.hero-slide.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .photo-frame.is-loaded img.hero-slide { transition: none; }
