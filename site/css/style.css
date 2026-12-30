@@ -152,14 +152,28 @@ img { display: block; max-width: 100%; }
   min-height: 26rem;
 }
 
+/* T4.11: headline sits ON the photo's lower edge in light ink, over a
+   bottom scrim, so it is readable on any photo (needed for the T4.12
+   slideshow, where the photo changes). Replaces the old straddle layout. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(10,9,6,0.78), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
 .hero-copy {
-  position: relative;
-  margin-top: calc(-1 * var(--space-6));
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 6;
   padding: 0 var(--space-3) var(--space-5);
+  pointer-events: none;
 }
 @media (min-width: 48rem) {
   .hero-copy {
-    margin-top: calc(-1 * var(--space-7));
     padding: 0 var(--space-5) var(--space-6);
     max-width: 44rem;
   }
@@ -167,14 +181,15 @@ img { display: block; max-width: 100%; }
 
 .hero-copy h1 {
   font-size: var(--text-3xl);
-  color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .hero-copy p {
   margin-top: var(--space-3);
   max-width: var(--max-measure);
   font-size: var(--text-lg);
-  color: var(--color-ink-soft);
+  color: var(--color-paper);
+  opacity: 0.9;
 }
 
 /* ---------------------------------------------------------
