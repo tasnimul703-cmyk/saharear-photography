@@ -27,6 +27,35 @@ async function loadPhotos() {
   return res.json();
 }
 
+// T6.5 fix (Option A, Tasnimul 2027-01-01): a photo's filename (e.g.
+// "1647718526790") is not a real title, and "Location TBD" is not a real
+// location -- until Saharear's T1.5 pass fills these in, most/all photos
+// have neither, so showing them read as unfinished placeholder text. Now a
+// caption only appears for the parts that are genuinely known; a photo with
+// neither gets no caption at all and the image speaks for itself. Recorded
+// in project.md T6.5 decisions log.
+const UNKNOWN_LOCATION = "Location TBD";
+// Normalized compare, not exact: a title like "Img 0004" is just the
+// filename "img-0004" reformatted (hyphens to spaces, capitalized), not a
+// real title, so an exact-string check would miss it. Stripping everything
+// but letters/digits and lowercasing both sides catches that.
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+function captionParts(photo) {
+  const stem = (photo.filename || "").split("/").pop().replace(/\.[^.]+$/, "");
+  const hasTitle = Boolean(photo.title) && norm(photo.title) !== norm(stem);
+  const hasLocation = Boolean(photo.location) && photo.location !== UNKNOWN_LOCATION;
+  return { hasTitle, hasLocation };
+}
+function formatCaption(photo) {
+  const { hasTitle, hasLocation } = captionParts(photo);
+  if (hasTitle && hasLocation) return `${photo.title} — ${photo.location}`;
+  if (hasTitle) return photo.title;
+  if (hasLocation) return photo.location;
+  return "";
+}
+
 // T4.4 sub-task 6: hero + featured, in render order, is the set the
 // lightbox steps through on this page (hero is index 0).
 function buildLightboxList(data) {
@@ -41,7 +70,7 @@ function buildLightboxList(data) {
   return pool.map((p) => ({
     src: p.filename,
     alt: p.alt || "",
-    caption: p.location ? `${p.title} — ${p.location}` : p.title,
+    caption: formatCaption(p),
   }));
 }
 
@@ -220,10 +249,15 @@ function renderFeatured(list, lightboxList) {
       // Hero occupies index 0 of lightboxList, so featured photo i+j sits at i+j+1.
       if (lightboxList) wireLightboxOpen(frame, lightboxList, i + j + 1);
 
-      const caption = document.createElement("figcaption");
-      caption.className = "caption";
-      caption.innerHTML = `${photo.title}<br><span class="caption-loc">${photo.location}</span>`;
-      figure.appendChild(caption);
+      const { hasTitle, hasLocation } = captionParts(photo);
+      if (hasTitle || hasLocation) {
+        const caption = document.createElement("figcaption");
+        caption.className = "caption";
+        caption.innerHTML = hasTitle
+          ? `${photo.title}${hasLocation ? `<br><span class="caption-loc">${photo.location}</span>` : ""}`
+          : `<span class="caption-loc">${photo.location}</span>`;
+        figure.appendChild(caption);
+      }
 
       pair.appendChild(figure);
     });

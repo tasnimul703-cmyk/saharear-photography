@@ -24,6 +24,30 @@ const BATCH_SIZE = 24;
 // deciding whether the location filter has anything meaningful to show.
 const UNKNOWN_LOCATION = "Location TBD";
 
+// T6.5 fix (Option A, Tasnimul 2027-01-01): see main.js for the full
+// rationale -- a filename-as-title or "Location TBD" is not real content,
+// so a caption only shows the parts that are genuinely known.
+// Normalized compare, not exact: a title like "Img 0004" is just the
+// filename "img-0004" reformatted (hyphens to spaces, capitalized), not a
+// real title, so an exact-string check would miss it. Stripping everything
+// but letters/digits and lowercasing both sides catches that.
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+function captionParts(photo) {
+  const stem = (photo.filename || "").split("/").pop().replace(/\.[^.]+$/, "");
+  const hasTitle = Boolean(photo.title) && norm(photo.title) !== norm(stem);
+  const hasLocation = Boolean(photo.location) && photo.location !== UNKNOWN_LOCATION;
+  return { hasTitle, hasLocation };
+}
+function formatCaption(photo) {
+  const { hasTitle, hasLocation } = captionParts(photo);
+  if (hasTitle && hasLocation) return `${photo.title} — ${photo.location}`;
+  if (hasTitle) return photo.title;
+  if (hasLocation) return photo.location;
+  return "";
+}
+
 let allItems = [];      // every photo in data/photos.json, unfiltered
 let filtered = [];      // allItems after the current category+location filter
 let visibleCount = 0;   // how many of `filtered` are currently rendered
@@ -95,7 +119,7 @@ function buildLightboxList(photos) {
   return photos.map((p) => ({
     src: p.filename,
     alt: p.alt || "",
-    caption: p.location ? `${p.title} — ${p.location}` : p.title,
+    caption: formatCaption(p),
   }));
 }
 
@@ -142,10 +166,15 @@ function photoCard(photo, index, lightboxList) {
   figure.appendChild(frame);
   wireLightboxOpen(frame, lightboxList, index);
 
-  const caption = document.createElement("figcaption");
-  caption.className = "caption";
-  caption.innerHTML = `${photo.title}<br><span class="caption-loc">${photo.location}</span>`;
-  figure.appendChild(caption);
+  const { hasTitle, hasLocation } = captionParts(photo);
+  if (hasTitle || hasLocation) {
+    const caption = document.createElement("figcaption");
+    caption.className = "caption";
+    caption.innerHTML = hasTitle
+      ? `${photo.title}${hasLocation ? `<br><span class="caption-loc">${photo.location}</span>` : ""}`
+      : `<span class="caption-loc">${photo.location}</span>`;
+    figure.appendChild(caption);
+  }
 
   return figure;
 }
