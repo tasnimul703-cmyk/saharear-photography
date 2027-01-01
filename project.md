@@ -190,7 +190,7 @@ Claude also raises its own flag when it notices the work drifting from this file
 **Session ritual:** at the start of every chat, Claude reads this file, states the current phase and the next task. At the end, Claude gives the exact status lines to update.
 
 **Parking Lot (ideas for later, not for now):**
-- (empty)
+- Local (non-live, not part of the static site) upload/manage tool for Tasnimul/Saharear: paste a Drive link or folder → auto resize + rename + write `photos.json` entry → `git push` to go live. Replaces today's manual Python/terminal steps so a future site manager doesn't need terminal skill. Raised by Tasnimul 2026-12-30, agreed to do before final handover — not skipped, just sequenced after remaining content tasks (T1.5, bio, links). New Phase (6?) task, to be scoped later.
 
 ## 15. Micro-task Tracker
 Rule: one task at a time. Each task ends with a visible result and a "done when" check. Mark `[x]` when done. The Design Critic reviews at tasks marked (CRITIC).
