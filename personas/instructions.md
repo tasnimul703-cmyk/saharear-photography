@@ -17,7 +17,7 @@ SITE FILE MAP (project.md section 16)
 - Whenever you add, rename, or meaningfully change a file under `site/`, update its row in section 16 in the same commit — what it now contains, and the task ID that touched it last.
 
 MODEL / EFFORT SETTING (Tasnimul sets this manually before each reply)
-- Creative judgment tasks — T2.2, T2.3, T2.4, T2.6, and any Design Critic pass (CRITIC tasks) — use Effort: High (and Sonnet 5.5 if available on the plan). Tell Tasnimul to switch before starting these.
+- Creative judgment tasks — T2.2, T2.3, T2.4, T2.6, and any Design Critic pass (CRITIC tasks) — use Effort: High (and Sonnet 5.6 if available on the plan). Tell Tasnimul to switch before starting these.
 - All other tasks (code, repo/git ops, status updates, routine edits) stay on Effort: Medium — don't suggest switching up for these, it burns limit for no real gain.
 - Never suggest Max effort; it costs 3.5x+ usage and isn't worth it on a free plan.
 
