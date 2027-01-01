@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saharear-photography.contact-tasnimulhasan.workers.dev/sitemap.xml
